@@ -2,6 +2,25 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 14/12/2026 — Soluções redesenhada: palco orbital
+
+**Resumo:** a seção de serviços foi reconcebida a partir de três conceitos (rolagem horizontal, constelação total e palco orbital por frente). O escolhido foi o **palco orbital**, que dialoga com a órbita do banner principal. Hero, "Ideias que transformam" e as demais seções não foram alterados.
+
+**Experiência**
+- Frase de abertura em destaque: "Unimos tecnologia, criatividade e estratégia para transformar negócios."
+- As 3 frentes aparecem em tipografia editorial como abas acessíveis (setas, Home e End).
+- À direita, um palco escuro com a composição 3D da frente e os serviços dela orbitando ao redor. Os anéis giram devagar, há profundidade sutil ao mover o mouse e entrada escalonada ao trocar de frente.
+- A barra "Serviço em destaque" acompanha o mouse ou o foco do teclado, com descrição e ação: "Conhecer o serviço" leva à página; "Solicitar orçamento" leva ao formulário com o serviço preenchido.
+- No toque, o primeiro toque destaca o serviço e o segundo abre.
+- No celular e no tablet, as frentes viram abas roláveis e os serviços aparecem em pílulas abaixo da imagem 3D.
+- Os 18 serviços foram mantidos. Sem JavaScript, todos continuam sendo links reais.
+
+**Técnica**
+- Arquivos alterados: `src/home/secoes.js` (`solutionsSection`), `src/home/hx.js` (controlador das abas e do destaque) e o CSS v4 em `layout-refined.css`.
+- Os estilos das versões v2 e v3 foram removidos.
+- O movimento respeita a preferência de movimento reduzido.
+- 9/9 testes passando, sem rolagem lateral de 360 a 1440px.
+
 ## 14/12/2026 — Redesign premium editorial, Etapa 1: Sobre e Soluções
 
 **Resumo:** início do redesign premium da home. Seções claras (off-white e branco) com grafite e roxo como destaque, grid de 12 colunas e composição editorial. Hero e "Ideias que transformam" preservados integralmente.

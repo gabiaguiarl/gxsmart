@@ -44,3 +44,6 @@ Após cada tarefa, acrescentar somente: ID, status, arquivos modificados, teste 
 - Teste: 9/9; sem overflow em 1440/1024/768/390/360; 18 serviços; sem erros no console.
 
 - Pendente: Etapas 2 (Portfólio + Diferenciais) e 3 (Metodologia + Contato + Rodapé); textos de Política/Termos.
+- RD1b (14/12): Soluções refeita (feedback do cliente): filtros com ícone + 18 cards com ícone próprio, clicáveis. Arquivos: `src/home/secoes.js`, `src/home/hx.js`, CSS, testes. 9/9; sem overflow 360–1440; alvos ≥56px. Sem commit.
+- RD1c (14/12): Soluções v3 — índice compacto (3 colunas ícone+nome) + painel de destaque com 3D/descrição/ação; sanfona no celular (uma área por vez). Desktop: índice 466px. 9/9; sem overflow. Sem commit.
+- RD1d (14/12): Soluções v4 "palco orbital" — 3 frentes como abas editoriais + palco escuro com 3D e serviços orbitando, barra de destaque com ação; celular: abas roláveis + serviços em pílulas. Teclado (setas/Home/End), toque 2 etapas, reduced-motion. 9/9; sem overflow 360–1440. Sem commit.

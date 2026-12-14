@@ -8,8 +8,8 @@ import { GX_SHAPES, GX_ASPECT } from './brand/gx-mark.js';
 const html = renderHome();
 
 test('solutions: 3 categories, every service page linked, the rest goes to the contact form', () => {
-  const sol = html.slice(html.indexOf('class="expertise section hx-solutions"'), html.indexOf('<!--/gx:solucoes-->'));
-  assert.equal((sol.match(/<article class="hx-cat/g) || []).length, 3);
+  const sol = html.slice(html.indexOf('class="expertise section hx-solutions'), html.indexOf('<!--/gx:solucoes-->'));
+  assert.equal((sol.match(/class="hx-orb"/g) || []).length, 18); assert.equal((sol.match(/role="tab"/g) || []).length, 3);
   ['marketplaces', 'e-commerce', 'lives-de-vendas', 'marketing-digital', 'desenvolvimento-de-sites', 'social-media', 'producao-audiovisual', 'design-digital', 'gestao-de-trafego', 'landing-pages']
     .forEach((slug) => assert.ok(sol.includes(`href="/servicos/${slug}/"`), slug));
   // serviços sem página levam data-service e existem como opção no formulário

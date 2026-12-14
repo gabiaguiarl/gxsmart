@@ -2,6 +2,36 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 14/12/2026 — Serviços em módulos por frente e portfólio só com logos
+
+**Resumo:** a seção de serviços foi refeita do zero e o portfólio passou a mostrar apenas as marcas. As demais seções não foram alteradas.
+
+**Soluções — "módulos por frente"**
+- A órbita, as abas laterais, os botões flutuantes e o painel de serviço selecionado foram removidos.
+- Cada frente (Desenvolvimento digital, Marketing e performance, Design e comunicação) é um módulo com:
+  - um bloco escuro com a composição 3D, o título, a proposta e a quantidade de serviços;
+  - os serviços sempre visíveis, em cartões.
+- Cada cartão traz ícone, título, descrição e a ação escrita: "Ver serviço" leva à página do serviço e "Pedir orçamento" leva ao formulário já preenchido. O cartão inteiro é clicável, com um só clique e sem depender de hover.
+- Foram adicionados cartões de orientação: "Não sabe por onde começar?" e "Tem outra ideia em mente?".
+- Movimento:
+  - grade de pontos sutil no fundo;
+  - traço roxo que se desenha no topo de cada módulo;
+  - 3D flutuando;
+  - entrada escalonada dos cartões;
+  - ícone e brilho de destaque ao passar o mouse.
+- Todos os movimentos respeitam a preferência de movimento reduzido.
+- Os 18 serviços foram mantidos. A grade tem 3 colunas no desktop, 2 no tablet e 1 no celular.
+
+**Portfólio — parede de logos**
+- As capturas de tela dos sites, o filtro e o bloco de cartões virtuais foram removidos.
+- Ficam 3 marcas: Samsara Essence, Fênix Services e MDG Automação. Cada uma tem logo, nome, tipo de projeto e link para o site. O título passou a ser "Marcas que confiam na GX."
+- Novo logo da MDG Automação, com fundo transparente: `assets/clients/mdg-oficial-clara.webp`.
+- Área Monitorada, VDM3D e Loja Fênix saíram da home a pedido. Os dados continuam em `src/data.js`.
+
+**Técnica**
+- JS e CSS das versões anteriores de Soluções e da vitrine do portfólio foram removidos.
+- 10/10 testes passando, sem rolagem lateral de 360 a 1920px.
+
 ## 14/12/2026 — Redesign premium, Etapa 2: Portfólio e Diferenciais
 
 **Resumo:** Portfólio e Diferenciais redesenhados em base clara, com grafite e roxo. Hero, "Ideias que transformam" e as demais seções não foram alterados.

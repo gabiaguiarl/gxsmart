@@ -8,6 +8,8 @@ const ICO = {
   grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  tap: '<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 10V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.5a1.5 1.5 0 0 1 2.3-1.9L9 16"/>',
 };
 const svg = (k, cls = 'hx-ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICO[k]}</svg>`;
 
@@ -35,7 +37,7 @@ export function aboutSection() {
 </div></section>`;
 }
 
-// Serviços (v2 — mais intuitivo): um card por serviço, com ícone próprio grande, e filtros por frente.
+// Serviços: ícone, título, descrição e destino de cada um.
 // Os 10 com página levam a /servicos/<slug>/; os demais ao formulário com o serviço preenchido.
 const SVC_ICO = {
   site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
@@ -90,97 +92,83 @@ const CATEGORIAS = [
 ];
 export const NOVOS_SERVICOS_FORM = ['Sistemas e aplicações', 'Cartões virtuais', 'Google Ads', 'SEO', 'Identidade visual e branding', 'UI/UX design'];
 
-// v4 — "Palco orbital por frente": tipografia editorial das 3 frentes + palco escuro com a composição 3D
-// e os serviços da frente orbitando ao redor; barra de detalhe com descrição e ação.
-// Serviços são links reais (SEO e sem JS); JS apenas alterna frente e serviço em destaque.
-const ART = {
-  'Sites institucionais': 'website', 'E-commerce': 'commerce', 'Landing pages': 'landing', 'Gestão de tráfego pago': 'traffic',
-  'Marketing digital': 'marketing', 'Social media': 'social', 'Marketplaces': 'marketplaces', 'Design digital': 'design',
-  'Produção audiovisual': 'video', 'Lives de vendas': 'live',
-};
+// v5 — "Módulos por frente": cada frente é um módulo com bloco escuro (3D da frente, título e proposta)
+// e os serviços sempre visíveis em cartões com ícone, título, descrição e ação escrita. Um clique leva ao destino.
+// Sem abas, hover ou painéis: tudo legível de imediato, também sem JS.
 const ART_CAT = { dev: 'website', perf: 'traffic', design: 'design' };
-const artSrc = (k) => `/assets/${k}/${k === 'marketplaces' ? 'marketplace' : k}-composition.webp`;
+const artSrc = (k) => `/assets/${k}/${k}-composition.webp`;
 const RESUMO = {
   dev: 'Presença própria na internet, feita para apresentar sua empresa e vender.',
   perf: 'Estratégia e canais para levar sua marca até quem procura por ela.',
   design: 'Identidade, imagem e conteúdo que traduzem a personalidade da marca.',
 };
+const EXTRA_I = { perf: 7, design: 5 };
+const EXTRA = {
+  perf: ['Não sabe por onde começar?', 'Receba uma orientação sobre o melhor canal para o seu negócio.', 'Falar com a GX'],
+  design: ['Tem outra ideia em mente?', 'Conte o que você precisa e montamos a solução com você.', 'Contar minha ideia'],
+};
 
 export function solutionsSection() {
-  const svc = (cat, n) => ([, nome, texto, url], k) => {
-    const a = -90 + (360 / n) * k + (n % 2 ? 0 : 180 / n); // distribuídos na órbita, começando no topo
+  const arrow = svg('arrow', 'hx-ico hx-ico-sm');
+  const card = ([k, nome, texto, url], i) => {
     const attrs = url ? `href="${url}"` : `href="#contato" data-service="${nome}"`;
-    const acao = url ? 'Conhecer o serviço' : 'Solicitar orçamento';
-    return `<li style="--a:${a.toFixed(1)}deg;--i:${k}"><a class="hx-orb" ${attrs} data-desc="${texto}" data-acao="${acao}" data-art="${artSrc(ART[nome] || ART_CAT[cat.id])}"><i aria-hidden="true"></i>${nome}</a></li>`;
+    return `<li style="--i:${i}"><a class="hx-svc" ${attrs}><span class="hx-svc-ico">${ico(k)}</span><span class="hx-svc-body"><strong class="hx-svc-t">${nome}</strong><span class="hx-svc-d">${texto}</span><span class="hx-svc-go">${url ? 'Ver serviço' : 'Pedir orçamento'} ${arrow}</span></span></a></li>`;
   };
-  const panel = (c, k) => {
-    const [, n0, d0, u0] = c.itens[0];
-    return `<div class="hx-stage" role="tabpanel" id="hx-panel-${c.id}" aria-labelledby="hx-tab-${c.id}"${k ? ' data-hidden' : ''}>
-<div class="hx-stage-space">
-<svg class="hx-rings" viewBox="0 0 800 560" fill="none" aria-hidden="true"><ellipse cx="400" cy="280" rx="320" ry="212"/><ellipse class="r2" cx="400" cy="280" rx="236" ry="156"/><path class="r3" d="M80 280a320 212 0 0 1 320-212"/></svg>
-<div class="hx-core" aria-hidden="true"><img src="${artSrc(ART_CAT[c.id])}" width="640" height="640" alt="" loading="lazy" decoding="async" /></div>
-<ul class="hx-orbit-list" aria-label="Serviços de ${c.titulo}">${c.itens.map(svc(c, c.itens.length)).join('')}</ul>
+  const extra = (id) => {
+    const e = EXTRA[id];
+    return e ? `<li class="hx-svc-extra-li" style="--i:${EXTRA_I[id]}"><a class="hx-svc hx-svc-extra" href="#contato"><span class="hx-svc-body"><strong class="hx-svc-t">${e[0]}</strong><span class="hx-svc-d">${e[1]}</span><span class="hx-svc-go">${e[2]} ${arrow}</span></span></a></li>` : '';
+  };
+  const mod = (c, k) => `<div class="hx-mod hx-rv" id="servicos-${c.id}" aria-labelledby="hx-mod-${c.id}" role="group">
+<div class="hx-mod-head">
+<span class="hx-mod-n">0${k + 1} / 03</span>
+<h3 id="hx-mod-${c.id}">${c.titulo}</h3>
+<p>${RESUMO[c.id]}</p>
+<span class="hx-mod-count">${c.itens.length} serviços</span>
+<img class="hx-mod-art" src="${artSrc(ART_CAT[c.id])}" width="640" height="640" alt="" loading="lazy" decoding="async" />
 </div>
-<div class="hx-detail"><div class="hx-detail-txt" aria-live="polite"><p class="hx-detail-k">Serviço em destaque</p><p class="hx-detail-t">${n0}</p><p class="hx-detail-d">${d0}</p></div>
-<a class="hx-detail-cta" ${u0 ? `href="${u0}"` : `href="#contato" data-service="${n0}"`}>${u0 ? 'Conhecer o serviço' : 'Solicitar orçamento'} ${svg('arrow', 'hx-ico hx-ico-sm')}</a></div>
+<ul class="hx-svc-list" aria-label="Serviços de ${c.titulo}">${c.itens.map(card).join('')}${extra(c.id)}</ul>
 </div>`;
-  };
-  return `<section class="expertise section hx-solutions hx-v4" id="expertise" aria-labelledby="hx-sol-t">
+  return `<section class="expertise section hx-solutions hx-v5" id="expertise" aria-labelledby="hx-sol-t">
 <div class="hx-grid hx-sol-head">
 <div><p class="hx-kicker hx-rv">O que fazemos</p><h2 id="hx-sol-t" class="hx-rv">Soluções digitais com <em>propósito.</em></h2></div>
-<div class="hx-sol-intro hx-rv"><p class="hx-sol-lead">Unimos tecnologia, criatividade e estratégia para transformar negócios.</p><p>Três frentes que trabalham juntas. Escolha uma e explore os serviços ao redor dela.</p></div>
+<div class="hx-sol-intro hx-rv"><p class="hx-sol-lead">Unimos tecnologia, criatividade e estratégia para transformar negócios.</p><p>São ${CATEGORIAS.reduce((n, c) => n + c.itens.length, 0)} serviços em três frentes. Clique em qualquer um para ver os detalhes ou pedir um orçamento.</p></div>
 </div>
-<div class="hx-orbit-wrap">
-<div class="hx-fronts">
-<div class="hx-fronts-list" role="tablist" aria-label="Frentes de serviço">
-${CATEGORIAS.map((c, k) => `<button type="button" role="tab" class="hx-front" id="hx-tab-${c.id}" aria-controls="hx-panel-${c.id}" aria-selected="${k === 0}" tabindex="${k ? -1 : 0}" data-front="${c.id}"><span class="hx-front-n">0${k + 1}</span><span class="hx-front-t">${c.titulo}</span><span class="hx-front-m">${c.itens.length} serviços · ${RESUMO[c.id]}</span></button>`).join('\n')}
-</div>
-<div class="hx-fronts-cta"><p>Não encontrou o que precisa?</p><a class="hx-btn" href="#contato">Conte sua ideia ${svg('arrow', 'hx-ico hx-ico-sm')}</a></div>
-</div>
-<div class="hx-stages">${CATEGORIAS.map(panel).join('\n')}</div>
+<div class="hx-mods">
+${CATEGORIAS.map(mod).join('\n')}
 </div>
 <div class="hx-bridge"><div class="network-transition"><canvas class="net-canvas" aria-hidden="true"></canvas><span>IDEIAS CONECTADAS. POSSIBILIDADES AMPLIADAS.</span></div></div>
 </section>`;
 }
 
-// ═══ Etapa 2 — Portfólio ("vitrine assimétrica") e Diferenciais ("você é o centro") ═══
-// Portfólio: páginas reais dos sites (capturas existentes, em WebP) em molduras de navegador sobre o tom de cada
-// marca; ao passar o mouse/focar, a página rola inteira. Sem clientes, resultados ou datas inventados.
-const SITES = {
-  'Samsara Essence': { img: 'site-samsara', w: 400, h: 1806, tone: '#efe9f2', tipo: 'Loja virtual' },
-  'Fênix Services': { img: 'site-fenix', w: 400, h: 1324, tone: '#f7ebe2', tipo: 'Site institucional' },
-  'MDG Automação': { img: 'site-mdg', w: 676, h: 529, tone: '#e9edf3', tipo: 'Loja virtual' },
-  'Área Monitorada': { img: 'site-area', w: 324, h: 1024, tone: '#f6ede6', tipo: 'Site institucional' },
-  'Loja Fênix': { img: 'site-loja-fenix', w: 252, h: 1024, tone: '#f8efe6', tipo: 'Loja virtual' },
-  VDM3D: { img: 'site-vdm', w: 320, h: 1024, tone: '#e6f2f6', tipo: 'Loja virtual' },
+// ═══ Etapa 2 — Portfólio (parede de logos) e Diferenciais ("você é o centro") ═══
+// Portfólio: só as marcas, em uma grade limpa de células iguais; cada célula leva ao site do cliente.
+// Sem capturas de tela. Só entram as marcas listadas em MARCAS (com logo oficial).
+const MARCAS = {
+  'Samsara Essence': { tipo: 'Loja virtual' },
+  'Fênix Services': { tipo: 'Site institucional', logo: { file: 'fenix-oficial-clara.webp', w: 576, h: 303 } },
+  'MDG Automação': { tipo: 'Loja virtual', logo: { file: 'mdg-oficial-clara.webp', w: 576, h: 640 } },
 };
-const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-export function portfolioSection(projects) {
-  const card = (p, i) => {
-    const s = SITES[p.name] || {};
-    const wide = s.w > s.h;
-    return `<li class="hx-work hx-rv" data-cat="${p.category}" style="--tone:${s.tone || '#eeeaf0'}">
-<a class="hx-work-a" href="${p.url}" target="_blank" rel="noopener noreferrer">
-<div class="hx-work-media">
-${p.logo ? `<span class="hx-work-logo"><img src="/assets/clients/${p.logo.file}" width="${p.logo.w}" height="${p.logo.h}" alt="" loading="lazy" decoding="async" /></span>` : ''}
-<div class="hx-page${wide ? ' is-wide' : ''}" aria-hidden="true"><div class="hx-page-bar"><i></i><i></i><i></i><span>${host(p.url)}</span></div>
-<div class="hx-page-view"><img src="/assets/projetos/${s.img}.webp" width="${s.w}" height="${s.h}" alt="" loading="lazy" decoding="async" /></div></div>
-</div>
-<div class="hx-work-info"><span class="hx-work-n">0${i + 1}</span><div><h3>${p.name}</h3><p>${s.tipo || p.category}</p></div><span class="hx-work-go">Visitar site <svg class="hx-ico hx-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="hx-sr"> (abre em nova aba)</span></span></div>
+export function portfolioSection(todos) {
+  const projects = todos.filter((p) => MARCAS[p.name]);
+  const cell = (p) => {
+    const m = MARCAS[p.name] || {};
+    const logo = m.logo || p.logo;
+    const shape = logo ? (logo.w / logo.h > 1.4 ? 'is-wide' : 'is-tall') : '';
+    const mark = logo
+      ? `<img class="hx-logo-img ${shape}${m.tile ? ' is-tile' : ''}" src="/assets/clients/${logo.file}" width="${logo.w}" height="${logo.h}" alt="${p.name}" loading="lazy" decoding="async" />`
+      : `<span class="hx-logo-word" data-logo="pendente">${p.name}</span>`;
+    return `<li class="hx-logo hx-rv"><a href="${p.url}" target="_blank" rel="noopener noreferrer">
+<span class="hx-logo-mark">${mark}</span>
+<span class="hx-logo-cap"><span><strong>${p.name}</strong><em>${m.tipo || p.category}</em></span><svg class="hx-ico hx-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="hx-sr"> — visitar site (abre em nova aba)</span></span>
 </a></li>`;
   };
-  const cats = ['Todos', ...new Set(projects.map((p) => p.category))];
   return `<section class="portfolio section hx-portfolio" id="projetos" aria-labelledby="hx-port-t">
 <div class="hx-grid hx-port-head">
-<div><p class="hx-kicker hx-rv">Portfólio</p><h2 id="hx-port-t" class="hx-rv">Cada marca, <em>um universo.</em></h2></div>
-<div class="hx-port-intro hx-rv"><p>Projetos reais, publicados e em uso. Passe o cursor sobre um projeto para percorrer a página — ou visite o site.</p></div>
+<div><p class="hx-kicker hx-rv">Portfólio</p><h2 id="hx-port-t" class="hx-rv">Marcas que <em>confiam na GX.</em></h2></div>
+<div class="hx-port-intro hx-rv"><p>Empresas reais com projetos publicados pela GX Smart. Clique em uma marca para visitar o site.</p></div>
 </div>
-<div class="hx-port-bar hx-rv"><div class="hx-port-filters" role="group" aria-label="Filtrar projetos">${cats.map((c, k) => `<button type="button" data-hx-filter="${c}" aria-pressed="${k === 0}">${c}</button>`).join('')}</div><p class="hx-port-count" aria-live="polite"><b>${projects.length}</b> projetos</p></div>
-<ul class="hx-works">${projects.map(card).join('\n')}</ul>
-<div class="hx-cards hx-rv"><p><strong>Cartões virtuais</strong> <span>Pequenos formatos, novas conexões.</span></p><ul>
-${[['Fênix', 'https://fenixservices.com.br/cartao-virtual/'], ['MDG', 'https://mdgautomacao.com.br/cartao-virtual/'], ['Samsara', 'https://samsaraessence.com.br/cartao-virtual/'], ['VDM3D', 'https://vdm3d.com.br/cartao-virtual-vdm3d/']].map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${n}<span aria-hidden="true">↗</span><span class="hx-sr"> (abre em nova aba)</span></a></li>`).join('')}
-</ul></div>
+<ul class="hx-logos">${projects.map(cell).join('\n')}</ul>
 </section>`;
 }
 

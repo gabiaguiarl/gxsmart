@@ -114,13 +114,26 @@ const GLYPH = {
   live: '<rect x="9" y="3.5" width="14" height="25" rx="3"/><path d="M14 25h4"/><circle class="p f" cx="13" cy="9" r="1.4"/><path d="M15.5 9h3.5"/><path d="M12.5 14.5l7 3.5-7 3.5z"/>',
 };
 const glyph = (k) => `<svg class="hx-glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${GLYPH[k]}</svg>`;
-// v7b — "Vitrine Ultra Clean": um card por serviço, só ícone de traço fino (com um ponto roxo de detalhe), título,
-// descrição de até 2 linhas e uma seta discreta. Filtros claros (Destaques, Desenvolvimento, Marketing, Design) e "Ver todos os serviços".
+// v8 — vitrine no modelo aprovado pela cliente: cards com imagem clara no topo (recortes do modelo, 8 destaques),
+// título, descrição curta e seta roxa. Serviços sem imagem usam o ícone autoral numa área clara. Filtros claros (Destaques, Desenvolvimento, Marketing, Design) e "Ver todos os serviços".
 // Sem JS todos os 18 cards ficam visíveis e os filtros não aparecem. O card inteiro é o link (um clique).
-// ordem de relevância comercial: os 5 primeiros formam "Destaques"
-const ORDEM = ['site', 'loja', 'trafego', 'social', 'landing', 'marketplaces', 'marketing', 'design', 'video', 'live', 'sistemas', 'ads', 'seo', 'gmn', 'marca', 'uiux', 'cartao', 'catalogo'];
+// ordem do modelo: os 8 primeiros formam "Destaques"
+const ORDEM = ['site', 'loja', 'trafego', 'landing', 'social', 'marketplaces', 'marca', 'video', 'marketing', 'design', 'live', 'sistemas', 'ads', 'seo', 'gmn', 'uiux', 'cartao', 'catalogo'];
+// imagens e textos do modelo (títulos curtos só na exibição; data-service mantém o nome completo)
+const FOTO = { site: 1, loja: 1, trafego: 1, landing: 1, social: 1, marketplaces: 'marketplaces-v2', marca: 1, video: 1 };
+const TITULO = { trafego: 'Gestão de tráfego', marca: 'Identidade visual' };
+const TEXTO = {
+  site: 'Presença digital profissional que fortalece a sua marca.',
+  loja: 'Lojas online completas, seguras e focadas em vendas.',
+  trafego: 'Mais alcance, mais visitas e mais resultados para o seu negócio.',
+  landing: 'Páginas estratégicas que convertem visitantes em clientes.',
+  social: 'Conteúdo estratégico que engaja, constrói autoridade e gera resultados.',
+  marketplaces: 'Gestão e otimização da sua presença nos principais marketplaces.',
+  marca: 'Uma marca forte, coerente e memorável para o seu negócio.',
+  video: 'Vídeos profissionais que comunicam, engajam e valorizam a sua marca.',
+};
 const FILTROS = [['top', 'Destaques'], ['dev', 'Desenvolvimento'], ['perf', 'Marketing'], ['design', 'Design']];
-const GO = '<svg class="hx-ico hx-card-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+const GO = '<svg class="hx-ico hx-card-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 const ARROW = '<svg class="hx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 export function solutionsSection() {
@@ -128,21 +141,21 @@ export function solutionsSection() {
   CATEGORIAS.forEach((c) => c.itens.forEach(([k, nome, texto, url]) => todos.push({ k, nome, texto, url, cat: c.id, catNome: c.curto })));
   todos.sort((a, b) => ORDEM.indexOf(a.k) - ORDEM.indexOf(b.k));
   const card = (s, i) => {
-    const top = i < 5;
+    const top = i < 8;
     const attrs = s.url ? `href="${s.url}"` : `href="#contato" data-service="${s.nome}"`;
     return `<li class="hx-card-li" data-cat="${s.cat}"${top ? ' data-top' : ''} style="--i:${i % 10}"><a class="hx-card" ${attrs}>
-<span class="hx-card-top"><span class="hx-card-ic" aria-hidden="true">${glyph(s.k)}</span>${GO}</span>
-<strong class="hx-card-t">${s.nome}</strong><span class="hx-card-d">${s.texto}</span><span class="hx-sr"> — ${s.url ? 'ver página do serviço' : 'pedir orçamento'}</span></a></li>`;
+<span class="hx-card-media${FOTO[s.k] ? '' : ' is-ic'}" aria-hidden="true">${FOTO[s.k] ? `<img src="/assets/servicos-cards/${FOTO[s.k] === 1 ? s.k : FOTO[s.k]}.webp" width="360" height="245" alt="" loading="lazy" decoding="async" />` : glyph(s.k)}</span>
+<span class="hx-card-body"><strong class="hx-card-t">${TITULO[s.k] || s.nome}</strong><span class="hx-card-row"><span class="hx-card-d">${TEXTO[s.k] || s.texto}</span>${GO}</span></span><span class="hx-sr"> — ${s.url ? 'ver página do serviço' : 'pedir orçamento'}</span></a></li>`;
   };
   return `<section class="expertise section hx-solutions hx-v7" id="expertise" aria-labelledby="hx-sol-t">
 <div class="hx-vt-wrap">
 <div class="hx-vt-head">
-<div><p class="hx-kicker hx-rv">O que fazemos</p><h2 id="hx-sol-t" class="hx-rv">Soluções digitais com <em>propósito.</em></h2></div>
+<div><h2 id="hx-sol-t" class="hx-rv">Soluções digitais com <em>propósito.</em></h2></div>
 <p class="hx-vt-intro hx-rv">Unimos tecnologia, criatividade e estratégia para transformar negócios.</p>
 </div>
 <div class="hx-vt-bar hx-rv">
 <div class="hx-vt-filters" role="group" aria-label="Filtrar serviços">${FILTROS.map(([id, nome], k) => `<button type="button" data-f="${id}" aria-pressed="${k === 0}">${nome}</button>`).join('')}</div>
-<button type="button" class="hx-vt-all" data-f="all" aria-pressed="false">Ver todos os ${todos.length} serviços ${ARROW}</button>
+<button type="button" class="hx-vt-all" data-f="all" aria-pressed="false">Ver todos os serviços ${ARROW}</button>
 </div>
 <ul class="hx-vt-grid" aria-label="Serviços da GX Smart" aria-live="polite">
 ${todos.map(card).join('\n')}

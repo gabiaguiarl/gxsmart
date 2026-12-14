@@ -2,6 +2,18 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 14/12/2026 — Serviços no modelo da cliente (cards com imagem)
+
+- Soluções segue o modelo aprovado pela cliente:
+  - 8 destaques em 4×2: Sites institucionais, E-commerce, Gestão de tráfego, Landing pages, Social media, Marketplaces, Identidade visual e Produção audiovisual.
+  - Cada card tem imagem clara no topo, título, descrição curta e seta roxa. O card inteiro é clicável.
+- Imagens em `assets/servicos-cards/`: 7 recortadas do modelo e a de Marketplaces enviada pela cliente.
+- Topo da seção: título em uma linha, filtros com sublinhado roxo e "Ver todos os serviços".
+- No celular, os cards ficam na horizontal (imagem à esquerda).
+- Pendente: os outros 10 serviços aparecem com ícone autoral até receberem imagens no mesmo estilo.
+- Rotas e pedidos de orçamento continuam os mesmos.
+- Testes: 11/11.
+
 ## 14/12/2026 — Etapa 3 (Metodologia, Contato, Rodapé) e vitrine de serviços Ultra Clean
 
 **Soluções — vitrine Ultra Clean**

@@ -12,7 +12,7 @@ const html = renderHome();
 
 test('solutions: 3 categories, every service page linked, the rest goes to the contact form', () => {
   const sol = html.slice(html.indexOf('class="expertise section hx-solutions'), html.indexOf('<!--/gx:solucoes-->'));
-  assert.equal((sol.match(/class="hx-card-li"/g) || []).length, 18); assert.equal((sol.match(/ data-top /g) || []).length, 5);
+  assert.equal((sol.match(/class="hx-card-li"/g) || []).length, 18); assert.equal((sol.match(/ data-top /g) || []).length, 8);
   ['marketplaces', 'e-commerce', 'lives-de-vendas', 'marketing-digital', 'desenvolvimento-de-sites', 'social-media', 'producao-audiovisual', 'design-digital', 'gestao-de-trafego', 'landing-pages']
     .forEach((slug) => assert.ok(sol.includes(`href="/servicos/${slug}/"`), slug));
   // serviços sem página levam data-service e existem como opção no formulário

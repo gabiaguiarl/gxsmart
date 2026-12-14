@@ -2,6 +2,26 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 14/12/2026 — Redesign premium editorial, Etapa 1: Sobre e Soluções
+
+**Resumo:** início do redesign premium da home. Seções claras (off-white e branco) com grafite e roxo como destaque, grid de 12 colunas e composição editorial. Hero e "Ideias que transformam" preservados integralmente.
+
+**Sobre a GX Smart**
+- Título "Tecnologia, design e estratégia para marcas que evoluem.", texto institucional, três fatos verificáveis (estúdio em São Paulo; sites, lojas, marketing e design no mesmo lugar; atendimento direto) e CTAs "Conheça nossos projetos" e "Fale com a GX Smart".
+- Mockups com capturas reais de projetos da GX (MDG Automação no navegador, Samsara Essence no celular), em WebP.
+
+**Soluções digitais com propósito**
+- 18 serviços em 3 frentes: Desenvolvimento digital, Marketing e performance, Design e comunicação, cada uma com a composição 3D existente em painel escuro (fixo ao rolar no desktop).
+- Os 10 serviços com página levam a `/servicos/<slug>/`; os demais (Sistemas e aplicações, Cartões virtuais, Catálogos no WhatsApp, Google Ads, SEO, Google Meu Negócio, Identidade visual e branding, UI/UX design) levam ao formulário com o serviço preenchido — novas opções incluídas no formulário.
+- Faixa "Ideias conectadas" mantida como transição escura para "Ideias que transformam".
+
+**Técnica**
+- HTML das seções em `src/home/secoes.js`, aplicado por `scripts/aplicar-home.mjs` ao bundle, a `dist/index.html` e a `src/render.js` (marcadores reexecutáveis); motion leve em `src/home/hx.js` (revelação e parallax sutil, sem GSAP, respeita movimento reduzido).
+- Animações das seções antigas removidas do bundle; base S01 (textos dos serviços) incorporada. Documentos de trabalho (`AGENTS.md`, `docs/STATE.md` etc.) versionados.
+
+**Validação**
+- 9/9 testes (teste dos cards antigos substituído pelo das 3 frentes); sem rolagem lateral em 1440, 1024, 768, 390 e 360px; imagens carregando; sem erros no console; Hero e manifesto conferidos.
+
 ## 19/11/2026 — Páginas de serviço: mais motion (todas) e piloto experiencial de Gestão de Tráfego
 
 **Resumo:** as 10 páginas ganharam mais ícones e motion design; a página de Gestão de Tráfego virou a piloto experiencial, explicando o serviço com uma demonstração interativa em vez de grades de cards.

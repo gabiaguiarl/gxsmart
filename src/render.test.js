@@ -7,17 +7,14 @@ import { GX_SHAPES, GX_ASPECT } from './brand/gx-mark.js';
 
 const html = renderHome();
 
-test('every service is a rich card: icon, selectable title, description, illustration and CTA', () => {
-  const cards = html.split('<article class="service-card sc-card').slice(1).map((c) => c.slice(0, c.indexOf('</article>')));
-  assert.equal(cards.length, services.length);
-  services.forEach(([title, description, , , kind], i) => {
-    const c = cards[i];
-    assert.ok(c.includes(`card-${kind}`) && c.includes('class="icon-box"') && c.includes(`visual-${kind}`), `${title}: icon + illustration`);
-    assert.ok(c.includes(`<button class="sc-select" type="button" aria-pressed="${i === 0}">${title}</button>`), `${title}: selectable heading`);
-    assert.ok(c.includes(description) && c.includes(`data-service="${title}"`), `${title}: description + CTA`);
-  });
-  ['Marketplaces', 'E-commerce', 'Lives de Vendas'].forEach((t, i) => assert.equal(services[i][0], t)); // sales channels first
-  assert.ok(html.indexOf('class="sc-stage"') < html.indexOf('class="sc-cards"'), '3D stage on the left of the cards');
+test('solutions: 3 categories, every service page linked, the rest goes to the contact form', () => {
+  const sol = html.slice(html.indexOf('class="expertise section hx-solutions"'), html.indexOf('<!--/gx:solucoes-->'));
+  assert.equal((sol.match(/<article class="hx-cat/g) || []).length, 3);
+  ['marketplaces', 'e-commerce', 'lives-de-vendas', 'marketing-digital', 'desenvolvimento-de-sites', 'social-media', 'producao-audiovisual', 'design-digital', 'gestao-de-trafego', 'landing-pages']
+    .forEach((slug) => assert.ok(sol.includes(`href="/servicos/${slug}/"`), slug));
+  // serviços sem página levam data-service e existem como opção no formulário
+  const select = html.slice(html.indexOf('<select name="service">'), html.indexOf('</select>'));
+  [...sol.matchAll(/data-service="([^"]+)"/g)].forEach(([, name]) => assert.ok(select.includes(`<option>${name}</option>`), name));
 });
 
 test('hero: objective description, two CTAs and no removed blocks', () => {
@@ -28,7 +25,7 @@ test('hero: objective description, two CTAs and no removed blocks', () => {
 });
 
 test('decorative motion layers are hidden from assistive tech', () => {
-  ['hero-rings', 'hero-lines', 'manifesto-lines', 'grid-dissolve', 'scroll-rail', 'cursor-light', 'cta-stage', 'sc-stage', 'line-wipe', 'nature-bg', 'nature-gx', 'gx-fallback', 'statement-meter', 'connect-lines'].forEach((cls) => {
+  ['hero-rings', 'hero-lines', 'manifesto-lines', 'grid-dissolve', 'scroll-rail', 'cursor-light', 'cta-stage', 'line-wipe', 'nature-bg', 'nature-gx', 'gx-fallback', 'statement-meter', 'connect-lines'].forEach((cls) => {
     const re = new RegExp(`class="${cls}[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="${cls}`);
     assert.match(html, re, cls);
   });

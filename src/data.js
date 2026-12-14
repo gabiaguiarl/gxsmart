@@ -10,16 +10,16 @@ export const projects = [
 ];
 // Order = commercial priority (sales channels first). [title, description, tag, icon, kind]
 export const services = [
-  ['Marketplaces', 'Colocamos seus produtos para vender em marketplaces como Shopee e Mercado Livre.', 'Shopee, Mercado Livre e outros', 'store', 'marketplace'],
-  ['E-commerce', 'Criamos sua loja virtual para você vender diretamente aos seus clientes.', 'Loja virtual', 'bag', 'commerce'],
-  ['Lives de Vendas', 'Apresentamos e vendemos seus produtos em transmissões ao vivo.', 'Vendas ao vivo', 'live', 'live'],
-  ['Marketing Digital', 'Criamos campanhas para divulgar seus produtos e atrair novos clientes.', 'Campanhas', 'megaphone', 'marketing'],
-  ['Desenvolvimento de Sites', 'Criamos sites modernos e profissionais para sua empresa.', 'Site profissional', 'globe', 'website'],
-  ['Social Media', 'Cuidamos da presença da sua marca nas redes sociais.', 'Redes sociais', 'share', 'social'],
-  ['Produção Audiovisual', 'Produzimos vídeos para mostrar seus produtos e sua marca.', 'Vídeos', 'camera', 'video'],
-  ['Design Digital', 'Criamos artes e layouts que deixam sua marca mais profissional.', 'Artes e layouts', 'palette', 'design'],
-  ['Gestão de Tráfego', 'Anúncios pagos para levar mais pessoas até seus produtos.', 'Anúncios', 'chart', 'traffic'],
-  ['Landing Pages', 'Páginas criadas para transformar visitantes em clientes.', 'Páginas de venda', 'panels', 'landing'],
+  ['Marketplaces', 'Venda em plataformas como Shopee e Mercado Livre.', 'Shopee, Mercado Livre e outros', 'store', 'marketplace'],
+  ['E-commerce', 'Sua loja virtual para vender diretamente aos clientes.', 'Loja virtual', 'bag', 'commerce'],
+  ['Lives de Vendas', 'Apresente seus produtos e venda em transmissões ao vivo.', 'Vendas ao vivo', 'live', 'live'],
+  ['Marketing Digital', 'Estratégias de divulgação para aproximar sua marca de clientes.', 'Campanhas', 'megaphone', 'marketing'],
+  ['Desenvolvimento de Sites', 'Sites profissionais para apresentar sua empresa e seus serviços.', 'Site profissional', 'globe', 'website'],
+  ['Social Media', 'Conteúdo e gestão para as redes sociais da sua marca.', 'Redes sociais', 'share', 'social'],
+  ['Produção Audiovisual', 'Vídeos para apresentar seus produtos e sua marca.', 'Vídeos', 'camera', 'video'],
+  ['Design Digital', 'Identidade visual e peças digitais para sua marca.', 'Artes e layouts', 'palette', 'design'],
+  ['Gestão de Tráfego', 'Anúncios pagos para alcançar novos clientes.', 'Anúncios', 'chart', 'traffic'],
+  ['Landing Pages', 'Páginas de campanha que facilitam o contato com sua empresa.', 'Páginas de venda', 'panels', 'landing'],
 ];
 export const complementaryServices = ['Catálogos no WhatsApp', 'Google Meu Negócio'];
 export function buildContactUrl({name, email, phone, service, message}) {

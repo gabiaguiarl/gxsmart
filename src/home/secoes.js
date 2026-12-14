@@ -66,75 +66,87 @@ const ico = (k) => `<svg class="hx-ico" viewBox="0 0 24 24" fill="none" stroke="
 
 const CATEGORIAS = [
   { id: 'dev', titulo: 'Desenvolvimento digital', curto: 'Desenvolvimento', itens: [
-    ['site', 'Sites institucionais', 'Sua empresa apresentada com clareza e credibilidade.', '/servicos/desenvolvimento-de-sites/'],
-    ['loja', 'E-commerce', 'Sua loja virtual, do primeiro olhar ao pedido.', '/servicos/e-commerce/'],
-    ['landing', 'Landing pages', 'Páginas com um objetivo: transformar visitas em contatos.', '/servicos/landing-pages/'],
-    ['sistemas', 'Sistemas e aplicações', 'Ferramentas digitais sob medida para a rotina da empresa.', null],
-    ['cartao', 'Cartões virtuais', 'Seu cartão de visita digital, fácil de compartilhar.', null],
-    ['catalogo', 'Catálogos no WhatsApp', 'Produtos organizados para facilitar o atendimento.', null],
+    ['site', 'Sites institucionais', 'Sua empresa bem apresentada.', '/servicos/desenvolvimento-de-sites/'],
+    ['loja', 'E-commerce', 'Sua loja virtual, do olhar ao pedido.', '/servicos/e-commerce/'],
+    ['landing', 'Landing pages', 'Visitas transformadas em contatos.', '/servicos/landing-pages/'],
+    ['sistemas', 'Sistemas e aplicações', 'Ferramentas digitais sob medida.', null],
+    ['cartao', 'Cartões virtuais', 'Seu cartão de visita digital.', null],
+    ['catalogo', 'Catálogos no WhatsApp', 'Seu catálogo no WhatsApp.', null],
   ] },
   { id: 'perf', titulo: 'Marketing e performance', curto: 'Marketing', itens: [
-    ['trafego', 'Gestão de tráfego pago', 'Campanhas para levar mais pessoas até seus produtos.', '/servicos/gestao-de-trafego/'],
-    ['ads', 'Google Ads', 'Anúncios no Google quando procuram por você.', null],
-    ['seo', 'SEO', 'Seu site mais fácil de encontrar nas buscas.', null],
-    ['gmn', 'Google Meu Negócio', 'Sua empresa visível no Google e no Maps.', null],
-    ['marketing', 'Marketing digital', 'Direção estratégica para comunicar sua marca.', '/servicos/marketing-digital/'],
-    ['social', 'Social media', 'Conteúdo e relacionamento nas redes sociais.', '/servicos/social-media/'],
-    ['marketplaces', 'Marketplaces', 'Seus produtos no Mercado Livre, Shopee e TikTok Shop.', '/servicos/marketplaces/'],
+    ['trafego', 'Gestão de tráfego pago', 'Campanhas para atrair clientes.', '/servicos/gestao-de-trafego/'],
+    ['ads', 'Google Ads', 'Anúncios no Google na hora da busca.', null],
+    ['seo', 'SEO', 'Seu site mais fácil de encontrar.', null],
+    ['gmn', 'Google Meu Negócio', 'Sua empresa no Google e no Maps.', null],
+    ['marketing', 'Marketing digital', 'Estratégia para comunicar sua marca.', '/servicos/marketing-digital/'],
+    ['social', 'Social media', 'Conteúdo e presença nas redes.', '/servicos/social-media/'],
+    ['marketplaces', 'Marketplaces', 'Venda nos maiores marketplaces.', '/servicos/marketplaces/'],
   ] },
   { id: 'design', titulo: 'Design e comunicação', curto: 'Design', itens: [
-    ['marca', 'Identidade visual e branding', 'A personalidade da sua marca, do logo à comunicação.', null],
-    ['design', 'Design digital', 'Artes e layouts que valorizam sua marca.', '/servicos/design-digital/'],
-    ['uiux', 'UI/UX design', 'Telas e jornadas pensadas para quem usa.', null],
-    ['video', 'Produção audiovisual', 'Vídeos para mostrar produtos e contar sua história.', '/servicos/producao-audiovisual/'],
-    ['live', 'Lives de vendas', 'Produtos apresentados e vendidos ao vivo.', '/servicos/lives-de-vendas/'],
+    ['marca', 'Identidade visual e branding', 'A personalidade da sua marca.', null],
+    ['design', 'Design digital', 'Artes e layouts para sua marca.', '/servicos/design-digital/'],
+    ['uiux', 'UI/UX design', 'Telas pensadas para quem usa.', null],
+    ['video', 'Produção audiovisual', 'Vídeos que mostram e contam histórias.', '/servicos/producao-audiovisual/'],
+    ['live', 'Lives de vendas', 'Produtos vendidos ao vivo.', '/servicos/lives-de-vendas/'],
   ] },
 ];
 export const NOVOS_SERVICOS_FORM = ['Sistemas e aplicações', 'Cartões virtuais', 'Google Ads', 'SEO', 'Identidade visual e branding', 'UI/UX design'];
 
-// v5 — "Módulos por frente": cada frente é um módulo com bloco escuro (3D da frente, título e proposta)
-// e os serviços sempre visíveis em cartões com ícone, título, descrição e ação escrita. Um clique leva ao destino.
-// Sem abas, hover ou painéis: tudo legível de imediato, também sem JS.
-const ART_CAT = { dev: 'website', perf: 'traffic', design: 'design' };
-const artSrc = (k) => `/assets/${k}/${k}-composition.webp`;
-const RESUMO = {
-  dev: 'Presença própria na internet, feita para apresentar sua empresa e vender.',
-  perf: 'Estratégia e canais para levar sua marca até quem procura por ela.',
-  design: 'Identidade, imagem e conteúdo que traduzem a personalidade da marca.',
+// Ícones autorais da vitrine (32×32, traço fino): estrutura em preto e um único elemento roxo (.p) por serviço.
+const GLYPH = {
+  site: '<rect x="4" y="6" width="24" height="19" rx="2.5"/><path d="M4 11h24"/><circle cx="7.5" cy="8.5" r=".4"/><path d="M9 21h9"/><rect class="p" x="9" y="14" width="10" height="4" rx="1"/>',
+  loja: '<path d="M7 11h18l-1.6 15H8.6z"/><path class="p" d="M12 11V9a4 4 0 0 1 8 0v2"/><path d="M12.5 17.5h7"/>',
+  landing: '<rect x="8" y="3.5" width="16" height="25" rx="2.5"/><path d="M12 9h8M12 13h5"/><rect class="p" x="12" y="20" width="8" height="3.5" rx="1.75"/>',
+  sistemas: '<path d="m10.5 10-6 6 6 6M21.5 10l6 6-6 6"/><path class="p" d="m18 7.5-4 17"/>',
+  cartao: '<rect x="3.5" y="7" width="25" height="18" rx="2.5"/><path d="M18 13h6M18 17h4.5"/><circle class="p" cx="11" cy="14" r="2.6"/><path class="p" d="M7 21c.8-2 2.2-3 4-3s3.2 1 4 3"/>',
+  catalogo: '<path d="M5 26.5 6.8 21A11 11 0 1 1 11 25z"/><rect class="p" x="11.5" y="11" width="3.6" height="3.6" rx=".6"/><rect class="p" x="16.9" y="11" width="3.6" height="3.6" rx=".6"/><path d="M11.5 18h9"/>',
+  trafego: '<path d="M5 5v22h22"/><path class="p" d="m9 21 5.5-5.5 4 4L26 12"/><path class="p" d="M21 12h5v5"/>',
+  ads: '<rect x="3.5" y="7" width="25" height="18" rx="2.5"/><path d="M8 12h7M8 16h5M8 20h6"/><rect class="p" x="18.5" y="11.5" width="6" height="9" rx="1"/>',
+  seo: '<circle cx="14" cy="14" r="8.5"/><path d="m20.5 20.5 7 7"/><path class="p" d="m10.5 14.3 2.4 2.4 4.6-5"/>',
+  gmn: '<path d="M16 28.5s-9-8.1-9-15a9 9 0 0 1 18 0c0 6.9-9 15-9 15z"/><circle class="p" cx="16" cy="13.5" r="3"/>',
+  marketing: '<path d="M5 13v6h5l9 6V7l-9 6z"/><path class="p" d="M23 12.5a5 5 0 0 1 0 7M25.8 9.5a9 9 0 0 1 0 13"/>',
+  social: '<circle cx="8" cy="16" r="3"/><circle cx="23.5" cy="8" r="3"/><circle class="p f" cx="23.5" cy="24" r="3"/><path d="m10.7 14.6 10.1-5.2M10.7 17.4l10.1 5.2"/>',
+  marketplaces: '<path d="M6 13v14h20V13"/><path d="M13 27v-7h6v7"/><path class="p" d="M4.5 13h23l-2-7h-19z"/><path class="p" d="M12 6v7M20 6v7"/>',
+  marca: '<path d="M16 4 27 13 16 28 5 13z"/><path d="M5 13h22M12 13l4 15 4-15M11 4.6 12 13M21 4.6 20 13"/><circle class="p f" cx="25.5" cy="5.5" r="1.6"/>',
+  design: '<path d="M16 4 24 14l-8 14-8-14z"/><path d="M16 4v10"/><circle class="p" cx="16" cy="16.5" r="2.4"/><path d="M8 14h16"/>',
+  uiux: '<rect x="3.5" y="5.5" width="25" height="18" rx="2.5"/><path d="M3.5 10h25"/><path class="p f" d="m17 14 9 3.6-3.8 1.3-1.4 3.9z"/>',
+  video: '<rect x="3.5" y="9" width="19" height="15" rx="2.5"/><path d="m22.5 14 6-3.5v12l-6-3.5"/><circle class="p" cx="13" cy="16.5" r="3.5"/>',
+  live: '<rect x="9" y="3.5" width="14" height="25" rx="3"/><path d="M14 25h4"/><circle class="p f" cx="13" cy="9" r="1.4"/><path d="M15.5 9h3.5"/><path d="M12.5 14.5l7 3.5-7 3.5z"/>',
 };
-const EXTRA_I = { perf: 7, design: 5 };
-const EXTRA = {
-  perf: ['Não sabe por onde começar?', 'Receba uma orientação sobre o melhor canal para o seu negócio.', 'Falar com a GX'],
-  design: ['Tem outra ideia em mente?', 'Conte o que você precisa e montamos a solução com você.', 'Contar minha ideia'],
-};
+const glyph = (k) => `<svg class="hx-glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${GLYPH[k]}</svg>`;
+// v7b — "Vitrine Ultra Clean": um card por serviço, só ícone de traço fino (com um ponto roxo de detalhe), título,
+// descrição de até 2 linhas e uma seta discreta. Filtros claros (Destaques, Desenvolvimento, Marketing, Design) e "Ver todos os serviços".
+// Sem JS todos os 18 cards ficam visíveis e os filtros não aparecem. O card inteiro é o link (um clique).
+// ordem de relevância comercial: os 5 primeiros formam "Destaques"
+const ORDEM = ['site', 'loja', 'trafego', 'social', 'landing', 'marketplaces', 'marketing', 'design', 'video', 'live', 'sistemas', 'ads', 'seo', 'gmn', 'marca', 'uiux', 'cartao', 'catalogo'];
+const FILTROS = [['top', 'Destaques'], ['dev', 'Desenvolvimento'], ['perf', 'Marketing'], ['design', 'Design']];
+const GO = '<svg class="hx-ico hx-card-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+const ARROW = '<svg class="hx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 export function solutionsSection() {
-  const arrow = svg('arrow', 'hx-ico hx-ico-sm');
-  const card = ([k, nome, texto, url], i) => {
-    const attrs = url ? `href="${url}"` : `href="#contato" data-service="${nome}"`;
-    return `<li style="--i:${i}"><a class="hx-svc" ${attrs}><span class="hx-svc-ico">${ico(k)}</span><span class="hx-svc-body"><strong class="hx-svc-t">${nome}</strong><span class="hx-svc-d">${texto}</span><span class="hx-svc-go">${url ? 'Ver serviço' : 'Pedir orçamento'} ${arrow}</span></span></a></li>`;
+  const todos = [];
+  CATEGORIAS.forEach((c) => c.itens.forEach(([k, nome, texto, url]) => todos.push({ k, nome, texto, url, cat: c.id, catNome: c.curto })));
+  todos.sort((a, b) => ORDEM.indexOf(a.k) - ORDEM.indexOf(b.k));
+  const card = (s, i) => {
+    const top = i < 5;
+    const attrs = s.url ? `href="${s.url}"` : `href="#contato" data-service="${s.nome}"`;
+    return `<li class="hx-card-li" data-cat="${s.cat}"${top ? ' data-top' : ''} style="--i:${i % 10}"><a class="hx-card" ${attrs}>
+<span class="hx-card-top"><span class="hx-card-ic" aria-hidden="true">${glyph(s.k)}</span>${GO}</span>
+<strong class="hx-card-t">${s.nome}</strong><span class="hx-card-d">${s.texto}</span><span class="hx-sr"> — ${s.url ? 'ver página do serviço' : 'pedir orçamento'}</span></a></li>`;
   };
-  const extra = (id) => {
-    const e = EXTRA[id];
-    return e ? `<li class="hx-svc-extra-li" style="--i:${EXTRA_I[id]}"><a class="hx-svc hx-svc-extra" href="#contato"><span class="hx-svc-body"><strong class="hx-svc-t">${e[0]}</strong><span class="hx-svc-d">${e[1]}</span><span class="hx-svc-go">${e[2]} ${arrow}</span></span></a></li>` : '';
-  };
-  const mod = (c, k) => `<div class="hx-mod hx-rv" id="servicos-${c.id}" aria-labelledby="hx-mod-${c.id}" role="group">
-<div class="hx-mod-head">
-<span class="hx-mod-n">0${k + 1} / 03</span>
-<h3 id="hx-mod-${c.id}">${c.titulo}</h3>
-<p>${RESUMO[c.id]}</p>
-<span class="hx-mod-count">${c.itens.length} serviços</span>
-<img class="hx-mod-art" src="${artSrc(ART_CAT[c.id])}" width="640" height="640" alt="" loading="lazy" decoding="async" />
-</div>
-<ul class="hx-svc-list" aria-label="Serviços de ${c.titulo}">${c.itens.map(card).join('')}${extra(c.id)}</ul>
-</div>`;
-  return `<section class="expertise section hx-solutions hx-v5" id="expertise" aria-labelledby="hx-sol-t">
-<div class="hx-grid hx-sol-head">
+  return `<section class="expertise section hx-solutions hx-v7" id="expertise" aria-labelledby="hx-sol-t">
+<div class="hx-vt-wrap">
+<div class="hx-vt-head">
 <div><p class="hx-kicker hx-rv">O que fazemos</p><h2 id="hx-sol-t" class="hx-rv">Soluções digitais com <em>propósito.</em></h2></div>
-<div class="hx-sol-intro hx-rv"><p class="hx-sol-lead">Unimos tecnologia, criatividade e estratégia para transformar negócios.</p><p>São ${CATEGORIAS.reduce((n, c) => n + c.itens.length, 0)} serviços em três frentes. Clique em qualquer um para ver os detalhes ou pedir um orçamento.</p></div>
+<p class="hx-vt-intro hx-rv">Unimos tecnologia, criatividade e estratégia para transformar negócios.</p>
 </div>
-<div class="hx-mods">
-${CATEGORIAS.map(mod).join('\n')}
+<div class="hx-vt-bar hx-rv">
+<div class="hx-vt-filters" role="group" aria-label="Filtrar serviços">${FILTROS.map(([id, nome], k) => `<button type="button" data-f="${id}" aria-pressed="${k === 0}">${nome}</button>`).join('')}</div>
+<button type="button" class="hx-vt-all" data-f="all" aria-pressed="false">Ver todos os ${todos.length} serviços ${ARROW}</button>
+</div>
+<ul class="hx-vt-grid" aria-label="Serviços da GX Smart" aria-live="polite">
+${todos.map(card).join('\n')}
+</ul>
 </div>
 <div class="hx-bridge"><div class="network-transition"><canvas class="net-canvas" aria-hidden="true"></canvas><span>IDEIAS CONECTADAS. POSSIBILIDADES AMPLIADAS.</span></div></div>
 </section>`;
@@ -197,4 +209,85 @@ ${DIFERENCIAIS.map(([t, d], k) => `<li class="hx-diff-item" data-n="${k}"><span 
 </ol>
 </div>
 </section>`;
+}
+
+// ═══ Etapa 3 — Metodologia (trilha de 6 etapas), Contato (canais + formulário) e Rodapé ═══
+// Dados de contato e endereço são os já publicados no site. O formulário mantém id, nomes e .form-status
+// usados pelo bundle (validação e abertura do WhatsApp com a mensagem).
+const ETAPAS = [
+  ['Descoberta', 'Entendemos sua ideia, seu negócio e quem você quer alcançar.'],
+  ['Estratégia', 'Alinhamos objetivos, prioridades e os canais certos.'],
+  ['Criação', 'Definimos a linguagem visual e a experiência.'],
+  ['Desenvolvimento', 'Transformamos a direção em uma solução funcionando.'],
+  ['Lançamento', 'Publicamos com testes e ajustes finais.'],
+  ['Evolução', 'Acompanhamos, aprendemos e aperfeiçoamos.'],
+];
+export function processSection() {
+  return `<section class="process section hx-process" aria-labelledby="hx-proc-t">
+<div class="hx-grid hx-proc-head">
+<div><p class="hx-kicker hx-rv">Metodologia</p><h2 id="hx-proc-t" class="hx-rv">Do primeiro “e se?” <em>ao próximo nível.</em></h2></div>
+<div class="hx-proc-intro hx-rv"><p>Um caminho claro em seis etapas. O ritmo e as entregas são combinados com você em cada projeto.</p></div>
+</div>
+<div class="hx-track">
+<div class="hx-track-line" aria-hidden="true"><span></span></div>
+<ol class="hx-steps">
+${ETAPAS.map(([t, d], k) => `<li class="hx-step" style="--i:${k}"><span class="hx-step-node" aria-hidden="true"><b>0${k + 1}</b></span><div class="hx-step-body"><span class="hx-step-k">Etapa 0${k + 1}</span><h3>${t}</h3><p>${d}</p></div></li>`).join('\n')}
+</ol>
+</div>
+</section>`;
+}
+
+const WA = 'https://wa.me/5511977085852';
+const ico2 = (p) => `<svg class="hx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+const I = {
+  wa: '<path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.3 2.6 2.1 4.6 4.9 5.6l1.2-1.3 1.9.9-.4 1.8c-4.8.2-8.8-3.8-8.6-8.6l1.8-.4.9 1.9z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  pin: '<path d="M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  out: '<path d="M7 17 17 7M9 7h8v8"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+};
+export function contactSection(opcoes) {
+  return `<section class="contact section hx-contact" id="contato" aria-labelledby="hx-cont-t">
+<div class="hx-cont-glow" aria-hidden="true"></div>
+<div class="hx-grid hx-cont-grid">
+<div class="hx-cont-copy">
+<p class="hx-kicker hx-rv">Contato</p>
+<h2 id="hx-cont-t" class="hx-rv">Seu próximo projeto <em>começa aqui.</em></h2>
+<p class="hx-cont-lead hx-rv">Conte o que você precisa. Respondemos pelo canal que for melhor para você.</p>
+<ul class="hx-channels hx-rv">
+<li><a class="hx-chan hx-chan-main" href="${WA}" target="_blank" rel="noopener noreferrer"><span class="hx-chan-ico">${ico2(I.wa)}</span><span><strong>WhatsApp</strong><em>(11) 97708-5852 · resposta direta</em></span>${ico2(I.out)}<span class="hx-sr"> (abre em nova aba)</span></a></li>
+<li><a class="hx-chan" href="mailto:sac@gxsmart.com.br"><span class="hx-chan-ico">${ico2(I.mail)}</span><span><strong>E-mail</strong><em>sac@gxsmart.com.br</em></span>${ico2(I.arrow)}</a></li>
+<li><a class="hx-chan" href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Oscar+Egydio+de+Araújo+526+São+Paulo" target="_blank" rel="noopener noreferrer"><span class="hx-chan-ico">${ico2(I.pin)}</span><span><strong>Estúdio em São Paulo</strong><em>R. Dr. Oscar Egydio de Araújo, 526 · Jardim Silva Teles</em></span>${ico2(I.out)}<span class="hx-sr"> (abre o mapa em nova aba)</span></a></li>
+</ul>
+</div>
+<form id="briefing" class="hx-form hx-rv" aria-labelledby="hx-form-t">
+<h3 id="hx-form-t">Conte um pouco da sua ideia</h3>
+<p class="hx-form-sub">Leva menos de um minuto.</p>
+<div class="form-row"><label>Seu nome<input name="name" autocomplete="name" required maxlength="100" placeholder="Como podemos chamar você?"></label><label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="voce@empresa.com"></label></div>
+<div class="form-row"><label>Telefone <small>(opcional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="DDD + número"></label><label>O que você precisa?<select name="service"><option>Quero uma orientação</option>${opcoes.map((o) => `<option>${o}</option>`).join('')}</select></label></div>
+<label>Sua mensagem<textarea name="message" required maxlength="2000" rows="4" placeholder="Qual é o próximo passo da sua marca?"></textarea></label>
+<button class="hx-submit" type="submit">${ico2(I.wa)} Enviar pelo WhatsApp ${ico2(I.arrow)}</button>
+<p class="form-note">O WhatsApp abrirá com o seu texto para você revisar e enviar. Este site não armazena seus dados.</p>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>`;
+}
+
+export function footerSection() {
+  return `<footer class="section hx-footer">
+<div class="hx-foot-top">
+<a class="hx-foot-brand" href="#inicio" aria-label="GX Smart — voltar ao início"><img src="/assets/logo.png" width="120" height="72" alt="GX Smart" loading="lazy" /></a>
+<p class="hx-foot-tag">Criatividade, tecnologia <em>e o que vem depois.</em></p>
+<a class="hx-foot-cta" href="${WA}" target="_blank" rel="noopener noreferrer">Vamos conversar ${ico2(I.out)}<span class="hx-sr"> (abre o WhatsApp em nova aba)</span></a>
+</div>
+<div class="hx-foot-cols">
+<div role="navigation" aria-label="Rodapé — navegação"><span class="hx-foot-h">Navegação</span><a href="#inicio">Início</a><a href="#sobre">Sobre a GX</a><a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div>
+<div role="navigation" aria-label="Rodapé — serviços"><span class="hx-foot-h">Serviços</span><a href="#servicos-dev">Desenvolvimento digital</a><a href="#servicos-perf">Marketing e performance</a><a href="#servicos-design">Design e comunicação</a></div>
+<div><span class="hx-foot-h">Fale com a GX</span><a href="mailto:sac@gxsmart.com.br">sac@gxsmart.com.br</a><a href="https://wa.me/5511977085852" target="_blank" rel="noopener noreferrer">(11) 97708-5852</a><a href="https://wa.me/5511988663489" target="_blank" rel="noopener noreferrer">(11) 98866-3489</a></div>
+<div><span class="hx-foot-h">Encontre a GX</span><address>R. Dr. Oscar Egydio de Araújo, 526<br>Jardim Silva Teles · São Paulo / SP<br>CEP 08160-620</address><a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Oscar+Egydio+de+Araújo+526+São+Paulo" target="_blank" rel="noopener noreferrer">Como chegar</a><a href="https://www.instagram.com/gxsmartofc/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://gxsmart.com.br/cartao-virtual/" target="_blank" rel="noopener noreferrer">Cartão virtual</a></div>
+</div>
+<div class="hx-foot-bottom"><span>© <span class="hx-year">2026</span> GX Smart. Todos os direitos reservados.</span><a class="back-top hx-top" href="#inicio" aria-label="Voltar ao início">${ico2(I.up)}</a></div>
+</footer>`;
 }

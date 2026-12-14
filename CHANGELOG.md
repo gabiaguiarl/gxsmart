@@ -2,6 +2,35 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 14/12/2026 — Etapa 3 (Metodologia, Contato, Rodapé) e vitrine de serviços Ultra Clean
+
+**Soluções — vitrine Ultra Clean**
+- A seção agora tem um card individual por serviço: fundo branco, borda fina, título em peso médio, descrição de até duas linhas e uma seta discreta. O card inteiro é clicável.
+- Cada serviço tem um ícone autoral próprio, com traço fino em preto e um único detalhe roxo. Não há imagens, etiquetas ou botões nos cards.
+- A seção abre com 5 destaques: Sites institucionais, E-commerce, Gestão de tráfego pago, Social media e Landing pages. Filtros simples (Destaques, Desenvolvimento, Marketing, Design) e "Ver todos os 18 serviços" mostram o restante. Sem JS, os 18 cards ficam visíveis.
+- No desktop, a seção ocupa cerca de 525px.
+- As 18 descrições foram encurtadas.
+- Rotas e pedidos de orçamento continuam os mesmos.
+
+**Metodologia**
+- Trilha de 6 etapas: Descoberta, Estratégia, Criação, Desenvolvimento, Lançamento e Evolução.
+- A linha roxa se preenche com a rolagem e acende cada etapa. No celular, a trilha fica na vertical.
+
+**Contato**
+- Canais diretos: WhatsApp em destaque, e-mail e endereço do estúdio.
+- O formulário ficou em um cartão branco, com campos grandes, aviso de erro e o botão "Enviar pelo WhatsApp". A validação e a abertura do WhatsApp continuam iguais.
+- A opção padrão do campo de interesse passou a ser "Quero uma orientação".
+
+**Rodapé**
+- Navegação, serviços, contatos e endereço (com Instagram e Cartão virtual), o botão "Vamos conversar" e "voltar ao topo".
+- O ano é atualizado automaticamente.
+
+**Técnica**
+- Animações GSAP antigas de Metodologia, Contato e Rodapé e a cena 3D do CTA antigo foram neutralizadas no bundle.
+- Removidos o CSS e o JS das versões anteriores de Soluções.
+- O rótulo "Jornada" virou "Metodologia".
+- 11/11 testes passando. Sem rolagem lateral de 360 a 1920px.
+
 ## 14/12/2026 — Serviços em módulos por frente e portfólio só com logos
 
 **Resumo:** a seção de serviços foi refeita do zero e o portfólio passou a mostrar apenas as marcas. As demais seções não foram alteradas.

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderHome } from './render.js';
+import { NOVOS_SERVICOS_FORM as NOVOS } from './home/secoes.js';
 import { services, projects as todos } from './data.js';
 // Portfólio da home mostra só as marcas com logo oficial (Área Monitorada, VDM3D e Loja Fênix saíram a pedido).
 const projects = todos.filter((p) => !['Área Monitorada', 'VDM3D', 'Loja Fênix'].includes(p.name));
@@ -11,7 +12,7 @@ const html = renderHome();
 
 test('solutions: 3 categories, every service page linked, the rest goes to the contact form', () => {
   const sol = html.slice(html.indexOf('class="expertise section hx-solutions'), html.indexOf('<!--/gx:solucoes-->'));
-  assert.equal((sol.match(/class="hx-svc" /g) || []).length, 18); assert.equal((sol.match(/class="hx-mod /g) || []).length, 3);
+  assert.equal((sol.match(/class="hx-card-li"/g) || []).length, 18); assert.equal((sol.match(/ data-top /g) || []).length, 5);
   ['marketplaces', 'e-commerce', 'lives-de-vendas', 'marketing-digital', 'desenvolvimento-de-sites', 'social-media', 'producao-audiovisual', 'design-digital', 'gestao-de-trafego', 'landing-pages']
     .forEach((slug) => assert.ok(sol.includes(`href="/servicos/${slug}/"`), slug));
   // serviços sem página levam data-service e existem como opção no formulário
@@ -27,7 +28,7 @@ test('hero: objective description, two CTAs and no removed blocks', () => {
 });
 
 test('decorative motion layers are hidden from assistive tech', () => {
-  ['hero-rings', 'hero-lines', 'manifesto-lines', 'grid-dissolve', 'scroll-rail', 'cursor-light', 'cta-stage', 'line-wipe', 'nature-bg', 'nature-gx', 'gx-fallback', 'statement-meter'].forEach((cls) => {
+  ['hero-rings', 'hero-lines', 'manifesto-lines', 'scroll-rail', 'cursor-light', 'line-wipe', 'nature-bg', 'nature-gx', 'gx-fallback', 'statement-meter'].forEach((cls) => {
     const re = new RegExp(`class="${cls}[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="${cls}`);
     assert.match(html, re, cls);
   });
@@ -65,4 +66,12 @@ test('portfolio and differentials: every real project shown, 4 differentials, ra
   projects.forEach((p) => assert.ok(html.includes(`<strong>${p.name}</strong>`)));
   assert.equal((html.match(/class="hx-diff-item"/g) || []).length, 4);
   assert.ok(html.includes('<em>Diferenciais</em>') || html.includes("Diferenciais"));
+});
+
+test('methodology, contact and footer: 6 steps, working form fields, real contacts', () => {
+  const html = renderHome();
+  assert.equal((html.match(/class="hx-step"/g) || []).length, 6);
+  ['id="briefing"', 'name="name"', 'name="email"', 'name="phone"', 'name="service"', 'name="message"', 'class="form-status"'].forEach((t) => assert.ok(html.includes(t), t));
+  NOVOS.forEach((n) => assert.ok(html.includes(`<option>${n}</option>`), n));
+  ['mailto:sac@gxsmart.com.br', 'https://wa.me/5511977085852', 'https://wa.me/5511988663489', 'https://www.instagram.com/gxsmartofc/'].forEach((u) => assert.ok(html.includes(u), u));
 });

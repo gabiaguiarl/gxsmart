@@ -44,3 +44,44 @@ if (diff) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(e.target.dataset.n); }), { rootMargin: '-45% 0px -45% 0px' });
   items.forEach((it) => { io.observe(it); it.addEventListener('pointerenter', () => set(it.dataset.n)); });
 }
+
+// ═══ Metodologia: a linha da trilha se preenche com a rolagem e acende cada etapa alcançada ═══
+const track = document.querySelector('.hx-track');
+if (track) {
+  const steps = [...track.querySelectorAll('.hx-step')];
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    const r = track.getBoundingClientRect();
+    const p = reduced ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.78 - r.top) / (r.height + innerHeight * 0.18)));
+    track.style.setProperty('--p', p.toFixed(3));
+    steps.forEach((s, k) => s.classList.toggle('is-on', p >= k / (steps.length - 1) - 0.001 || p >= 0.999));
+  };
+  upd();
+  if (!reduced) addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd);
+}
+// ═══ Rodapé: ano corrente ═══
+document.querySelectorAll('.hx-year').forEach((y) => { y.textContent = String(new Date().getFullYear()); });
+
+
+// ═══ Soluções v7 — vitrine: filtros (Destaques/frentes/Todos) ═══
+const vt = document.querySelector('.hx-v7');
+if (vt) {
+  vt.classList.add('is-filtering');
+  const lis = [...vt.querySelectorAll('.hx-card-li')];
+  const btns = [...vt.querySelectorAll('[data-f]')];
+  const apply = (f, focusFirst) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    let n = 0;
+    lis.forEach((li) => {
+      const on = f === 'all' || (f === 'top' ? li.hasAttribute('data-top') : li.dataset.cat === f);
+      li.hidden = !on;
+      if (on) { li.style.setProperty('--i', String(n++)); li.classList.remove('is-shown'); void li.offsetWidth; li.classList.add('is-shown'); }
+    });
+    vt.dataset.f = f;
+    if (focusFirst) { const a = lis.find((li) => !li.hidden)?.querySelector('a'); a?.focus({ preventScroll: true }); }
+  };
+  btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f, false)));
+  apply('top', false);
+}

@@ -25,7 +25,7 @@ test('hero: objective description, two CTAs and no removed blocks', () => {
 });
 
 test('decorative motion layers are hidden from assistive tech', () => {
-  ['hero-rings', 'hero-lines', 'manifesto-lines', 'grid-dissolve', 'scroll-rail', 'cursor-light', 'cta-stage', 'line-wipe', 'nature-bg', 'nature-gx', 'gx-fallback', 'statement-meter', 'connect-lines'].forEach((cls) => {
+  ['hero-rings', 'hero-lines', 'manifesto-lines', 'grid-dissolve', 'scroll-rail', 'cursor-light', 'cta-stage', 'line-wipe', 'nature-bg', 'nature-gx', 'gx-fallback', 'statement-meter'].forEach((cls) => {
     const re = new RegExp(`class="${cls}[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="${cls}`);
     assert.match(html, re, cls);
   });
@@ -55,4 +55,12 @@ test('the GX mark is the traced official symbol, emitted once and reused', () =>
   assert.ok(GX_ASPECT > 1.5 && GX_ASPECT < 1.6);
   assert.equal((html.match(/id="gx-path"/g) || []).length, 1);
   assert.ok((html.match(/href="#gx-path"/g) || []).length >= 8);
+});
+
+test('portfolio and differentials: every real project shown, 4 differentials, rail labels', () => {
+  const html = renderHome();
+  assert.equal((html.match(/class="hx-work hx-rv"/g) || []).length, projects.length);
+  projects.forEach((p) => assert.ok(html.includes(`<h3>${p.name}</h3>`)));
+  assert.equal((html.match(/class="hx-diff-item"/g) || []).length, 4);
+  assert.ok(html.includes('<em>Diferenciais</em>') || html.includes("Diferenciais"));
 });

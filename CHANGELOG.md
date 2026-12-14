@@ -2,6 +2,26 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 14/12/2026 — Redesign premium, Etapa 2: Portfólio e Diferenciais
+
+**Resumo:** Portfólio e Diferenciais redesenhados em base clara, com grafite e roxo. Hero, "Ideias que transformam" e as demais seções não foram alterados.
+
+**Portfólio — vitrine assimétrica**
+- Os 6 projetos reais (Samsara Essence, Fênix Services, MDG Automação, Área Monitorada, Loja Fênix e VDM3D) aparecem com as capturas das páginas em moldura de navegador, sobre o tom de cada marca e com o logo quando disponível.
+- Ao passar o mouse ou focar pelo teclado, a página percorre o site inteiro; a distância é calculada para cada projeto. "Visitar site" abre o site em nova aba.
+- O filtro Todos / E-commerce / Institucional e os cartões virtuais (Fênix, MDG, Samsara e VDM3D) foram mantidos.
+- As capturas foram convertidas para WebP (24–71 KB, antes 130–570 KB em PNG).
+
+**Diferenciais — "Tecnologia é o meio. Você é o centro."**
+- São 4 diferenciais: Feito para sua marca, Tudo no mesmo lugar, Proximidade em cada etapa e Parceria para evoluir.
+- Um diagrama de órbita, com "Você" no centro, acende o diferencial em leitura. No celular, a lista aparece sem o diagrama.
+- O trilho lateral de navegação agora mostra "Diferenciais".
+
+**Técnica**
+- As seções ficam em `portfolioSection()` e `differenceSection()` (`src/home/secoes.js`) e são aplicadas por `scripts/aplicar-home.mjs`.
+- No bundle, foram neutralizadas as animações GSAP do portfólio antigo e corrigido o import duplicado do `hx.js`.
+- 10/10 testes passando (novo teste para portfólio e diferenciais), sem rolagem lateral de 360 a 1440px e sem erros no console.
+
 ## 14/12/2026 — Soluções redesenhada: palco orbital
 
 **Resumo:** a seção de serviços foi reconcebida a partir de três conceitos (rolagem horizontal, constelação total e palco orbital por frente). O escolhido foi o **palco orbital**, que dialoga com a órbita do banner principal. Hero, "Ideias que transformam" e as demais seções não foram alterados.

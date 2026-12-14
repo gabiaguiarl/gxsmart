@@ -104,3 +104,43 @@ if (wrap) {
     });
   }
 }
+
+// ═══ Portfólio: filtro por categoria e "percorrer a página" (distância real calculada por projeto) ═══
+const port = document.querySelector('.hx-portfolio');
+if (port) {
+  const works = [...port.querySelectorAll('.hx-work')];
+  const count = port.querySelector('.hx-port-count b');
+  const btns = [...port.querySelectorAll('[data-hx-filter]')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.hxFilter;
+    btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    let n = 0;
+    works.forEach((w) => { const on = f === 'Todos' || w.dataset.cat === f; w.hidden = !on; if (on) { n++; if (!reduced) { w.classList.remove('is-in'); void w.offsetWidth; w.classList.add('is-in'); } } });
+    count.textContent = n;
+    port.querySelector('.hx-works').dataset.filter = f;
+  }));
+  const measure = () => works.forEach((w) => {
+    const view = w.querySelector('.hx-page-view'), img = view.querySelector('img');
+    const travel = Math.max(0, img.getBoundingClientRect().height - view.getBoundingClientRect().height);
+    w.style.setProperty('--travel', `${-Math.round(travel)}px`);
+    w.style.setProperty('--dur', `${Math.min(6, Math.max(1.2, travel / 260)).toFixed(2)}s`);
+  });
+  works.forEach((w) => { const img = w.querySelector('.hx-page-view img'); if (!img.complete) img.addEventListener('load', measure, { once: true }); });
+  measure();
+  addEventListener('resize', measure, { passive: true });
+}
+
+// ═══ Diferenciais: o item em leitura acende o nó correspondente da órbita ═══
+const diff = document.querySelector('.hx-diff');
+if (diff) {
+  const items = [...diff.querySelectorAll('.hx-diff-item')];
+  const nodes = [...diff.querySelectorAll('.hx-node')];
+  const set = (n) => {
+    items.forEach((it) => it.classList.toggle('is-on', it.dataset.n === n));
+    nodes.forEach((g) => g.classList.toggle('is-on', g.dataset.n === n));
+    diff.style.setProperty('--step', n);
+  };
+  set('0');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(e.target.dataset.n); }), { rootMargin: '-45% 0px -45% 0px' });
+  items.forEach((it) => { io.observe(it); it.addEventListener('pointerenter', () => set(it.dataset.n)); });
+}

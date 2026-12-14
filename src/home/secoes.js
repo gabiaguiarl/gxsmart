@@ -142,3 +142,71 @@ ${CATEGORIAS.map((c, k) => `<button type="button" role="tab" class="hx-front" id
 <div class="hx-bridge"><div class="network-transition"><canvas class="net-canvas" aria-hidden="true"></canvas><span>IDEIAS CONECTADAS. POSSIBILIDADES AMPLIADAS.</span></div></div>
 </section>`;
 }
+
+// ═══ Etapa 2 — Portfólio ("vitrine assimétrica") e Diferenciais ("você é o centro") ═══
+// Portfólio: páginas reais dos sites (capturas existentes, em WebP) em molduras de navegador sobre o tom de cada
+// marca; ao passar o mouse/focar, a página rola inteira. Sem clientes, resultados ou datas inventados.
+const SITES = {
+  'Samsara Essence': { img: 'site-samsara', w: 400, h: 1806, tone: '#efe9f2', tipo: 'Loja virtual' },
+  'Fênix Services': { img: 'site-fenix', w: 400, h: 1324, tone: '#f7ebe2', tipo: 'Site institucional' },
+  'MDG Automação': { img: 'site-mdg', w: 676, h: 529, tone: '#e9edf3', tipo: 'Loja virtual' },
+  'Área Monitorada': { img: 'site-area', w: 324, h: 1024, tone: '#f6ede6', tipo: 'Site institucional' },
+  'Loja Fênix': { img: 'site-loja-fenix', w: 252, h: 1024, tone: '#f8efe6', tipo: 'Loja virtual' },
+  VDM3D: { img: 'site-vdm', w: 320, h: 1024, tone: '#e6f2f6', tipo: 'Loja virtual' },
+};
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+export function portfolioSection(projects) {
+  const card = (p, i) => {
+    const s = SITES[p.name] || {};
+    const wide = s.w > s.h;
+    return `<li class="hx-work hx-rv" data-cat="${p.category}" style="--tone:${s.tone || '#eeeaf0'}">
+<a class="hx-work-a" href="${p.url}" target="_blank" rel="noopener noreferrer">
+<div class="hx-work-media">
+${p.logo ? `<span class="hx-work-logo"><img src="/assets/clients/${p.logo.file}" width="${p.logo.w}" height="${p.logo.h}" alt="" loading="lazy" decoding="async" /></span>` : ''}
+<div class="hx-page${wide ? ' is-wide' : ''}" aria-hidden="true"><div class="hx-page-bar"><i></i><i></i><i></i><span>${host(p.url)}</span></div>
+<div class="hx-page-view"><img src="/assets/projetos/${s.img}.webp" width="${s.w}" height="${s.h}" alt="" loading="lazy" decoding="async" /></div></div>
+</div>
+<div class="hx-work-info"><span class="hx-work-n">0${i + 1}</span><div><h3>${p.name}</h3><p>${s.tipo || p.category}</p></div><span class="hx-work-go">Visitar site <svg class="hx-ico hx-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="hx-sr"> (abre em nova aba)</span></span></div>
+</a></li>`;
+  };
+  const cats = ['Todos', ...new Set(projects.map((p) => p.category))];
+  return `<section class="portfolio section hx-portfolio" id="projetos" aria-labelledby="hx-port-t">
+<div class="hx-grid hx-port-head">
+<div><p class="hx-kicker hx-rv">Portfólio</p><h2 id="hx-port-t" class="hx-rv">Cada marca, <em>um universo.</em></h2></div>
+<div class="hx-port-intro hx-rv"><p>Projetos reais, publicados e em uso. Passe o cursor sobre um projeto para percorrer a página — ou visite o site.</p></div>
+</div>
+<div class="hx-port-bar hx-rv"><div class="hx-port-filters" role="group" aria-label="Filtrar projetos">${cats.map((c, k) => `<button type="button" data-hx-filter="${c}" aria-pressed="${k === 0}">${c}</button>`).join('')}</div><p class="hx-port-count" aria-live="polite"><b>${projects.length}</b> projetos</p></div>
+<ul class="hx-works">${projects.map(card).join('\n')}</ul>
+<div class="hx-cards hx-rv"><p><strong>Cartões virtuais</strong> <span>Pequenos formatos, novas conexões.</span></p><ul>
+${[['Fênix', 'https://fenixservices.com.br/cartao-virtual/'], ['MDG', 'https://mdgautomacao.com.br/cartao-virtual/'], ['Samsara', 'https://samsaraessence.com.br/cartao-virtual/'], ['VDM3D', 'https://vdm3d.com.br/cartao-virtual-vdm3d/']].map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${n}<span aria-hidden="true">↗</span><span class="hx-sr"> (abre em nova aba)</span></a></li>`).join('')}
+</ul></div>
+</section>`;
+}
+
+// Diferenciais: o cliente no centro; cada diferencial é um nó da órbita que acende enquanto é lido.
+const DIFERENCIAIS = [
+  ['Feito para sua marca', 'Cada projeto considera as necessidades e a identidade de quem está construindo com a gente.'],
+  ['Tudo no mesmo lugar', 'Site, loja virtual, marketing e design com a mesma equipe — sem precisar coordenar vários fornecedores.'],
+  ['Proximidade em cada etapa', 'Comunicação aberta e atendimento direto pelo WhatsApp e e-mail para alinhar expectativas e construir juntos.'],
+  ['Parceria para evoluir', 'Uma presença digital acompanha as mudanças do seu negócio. Seguimos conectados a essa evolução.'],
+];
+export function differenceSection() {
+  const nodes = [[200, 52], [348, 200], [200, 348], [52, 200]];
+  return `<section class="difference section hx-diff" aria-labelledby="hx-diff-t">
+<div class="hx-grid">
+<div class="hx-diff-aside">
+<p class="hx-kicker hx-rv">Diferenciais</p>
+<h2 id="hx-diff-t" class="hx-rv">Tecnologia é o meio. <em>Você é o centro.</em></h2>
+<figure class="hx-diff-fig hx-rv" aria-hidden="true">
+<svg viewBox="0 0 400 400" fill="none"><circle class="c1" cx="200" cy="200" r="148"/><circle class="c2" cx="200" cy="200" r="98"/><circle class="c3" cx="200" cy="200" r="148" pathLength="100"/>
+${nodes.map(([x, y], k) => `<g class="hx-node" data-n="${k}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y + 4.5}">0${k + 1}</text></g>`).join('')}
+<circle class="core" cx="200" cy="200" r="52"/><text class="core-t" x="200" y="206">Você</text></svg>
+</figure>
+</div>
+<ol class="hx-diff-list">
+${DIFERENCIAIS.map(([t, d], k) => `<li class="hx-diff-item" data-n="${k}"><span class="hx-diff-n">0${k + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('\n')}
+</ol>
+</div>
+</section>`;
+}

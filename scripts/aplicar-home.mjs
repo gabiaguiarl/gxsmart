@@ -12,10 +12,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (p) => path.join(ROOT, p);
 const home = await import(pathToFileURL(P('src/home/secoes.js')).href);
+const { projects } = await import(pathToFileURL(P('src/data.js')).href);
 
 const SECTIONS = [
-  { id: 'sobre', open: '<section class="about section', html: home.aboutSection() },
-  { id: 'solucoes', open: '<section class="expertise section', html: home.solutionsSection() },
+  { id: 'sobre', open: '<section class="about section', html: home.aboutSection(), call: '${aboutSection()}' },
+  { id: 'solucoes', open: '<section class="expertise section', html: home.solutionsSection(), call: '${solutionsSection()}' },
+  { id: 'portfolio', open: '<section class="portfolio section', html: home.portfolioSection(projects), call: '${portfolioSection(projects)}' },
+  { id: 'diferenciais', open: '<section class="difference section', html: home.differenceSection(), call: '${differenceSection()}' },
 ];
 
 // Substitui a seção (pela tag de abertura até o </section> correspondente) ou o bloco entre marcadores.
@@ -47,7 +50,14 @@ for (const sec of SECTIONS) s = replaceSection(s, { ...sec, html: tplEsc(sec.htm
 s = once(s, '${rl.map(e=>`<option>${e}</option>`).join("")}</select>',
   '${rl.map(e=>`<option>${e}</option>`).join("")}' + home.NOVOS_SERVICOS_FORM.map((n) => `<option>${n}</option>`).join('') + '</select>', f);
 // Motion leve das novas seções.
+s = s.split('import("./home/hx.js");').join('');
 s = once(s, 'import("./connect-graph.js").then(o=>o.initConnectGraph());', 'import("./connect-graph.js").then(o=>o.initConnectGraph());import("./home/hx.js");', f);
+// Portfólio antigo: a revelação por GSAP (.project) não tem mais alvo.
+if (!s.includes('function Mf(){if(!document.querySelector(".project"))return;')) s = once(s, 'function Mf(){', 'function Mf(){if(!document.querySelector(".project"))return;', f);
+// Trilho lateral: rótulos das seções redesenhadas.
+s = s.replace('[".difference","Conexão"]', '[".difference","Diferenciais"]');
+// Parallax dos cards antigos do portfólio (alvo removido).
+s = s.replace('$.to(".project:nth-child(even) > a",{y:-70,ease:B.scroll,scrollTrigger:{trigger:".project-grid",start:"top bottom",end:"bottom top",scrub:vt.soft}});', '');
 fs.writeFileSync(P(f), s);
 
 // 2) HTML pré-renderizado (indexação sem JS).
@@ -58,9 +68,9 @@ fs.writeFileSync(P(f), s);
 
 // 3) Fonte: render.js usa as mesmas funções.
 f = 'src/render.js'; s = fs.readFileSync(P(f), 'utf8');
-if (!s.includes("from './home/secoes.js'")) s = s.replace(/^(import [^\n]*\n)/, `$1import { aboutSection, solutionsSection, NOVOS_SERVICOS_FORM } from './home/secoes.js';\n`);
-for (const { id, open } of SECTIONS) {
-  const call = id === 'sobre' ? '${aboutSection()}' : '${solutionsSection()}';
+s = s.replace(/^import \{[^}]*\} from '\.\/home\/secoes\.js';\n/m, '');
+s = s.replace(/^(import [^\n]*\n)/, `$1import { aboutSection, solutionsSection, portfolioSection, differenceSection, NOVOS_SERVICOS_FORM } from './home/secoes.js';\n`);
+for (const { id, open, call } of SECTIONS) {
   if (s.includes(call)) continue;
   const a = s.indexOf(open); if (a < 0) throw new Error(`render.js: ${id}`);
   const b = s.indexOf('</section>', a) + '</section>'.length;
@@ -68,4 +78,4 @@ for (const { id, open } of SECTIONS) {
 }
 s = s.replace("${complementaryServices.map(s=>`<option>${s}</option>`).join('')}</select>", "${complementaryServices.map(s=>`<option>${s}</option>`).join('')}${NOVOS_SERVICOS_FORM.map(s=>`<option>${s}</option>`).join('')}</select>");
 fs.writeFileSync(P(f), s);
-console.log('Seções aplicadas: sobre, soluções (bundle, dist/index.html, src/render.js)');
+console.log('Seções aplicadas: sobre, soluções, portfólio, diferenciais (bundle, dist/index.html, src/render.js)');

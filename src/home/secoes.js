@@ -120,7 +120,7 @@ const glyph = (k) => `<svg class="hx-glyph" viewBox="0 0 32 32" fill="none" stro
 // ordem do modelo: os 8 primeiros formam "Destaques"
 const ORDEM = ['site', 'loja', 'trafego', 'landing', 'social', 'marketplaces', 'marca', 'video', 'marketing', 'design', 'live', 'sistemas', 'ads', 'seo', 'gmn', 'uiux', 'cartao', 'catalogo'];
 // imagens e textos do modelo (títulos curtos só na exibição; data-service mantém o nome completo)
-const FOTO = { site: 1, loja: 1, trafego: 1, landing: 1, social: 1, marketplaces: 'marketplaces-v2', marca: 1, video: 1 };
+const FOTO = { site: 1, loja: 'loja-v2', trafego: 'trafego-v5', landing: 'landing-v2', social: 'social-v2', marketplaces: 'marketplaces-v3', marca: 'marca-v3', video: 1 };
 const TITULO = { trafego: 'Gestão de tráfego', marca: 'Identidade visual' };
 const TEXTO = {
   site: 'Presença digital profissional que fortalece a sua marca.',

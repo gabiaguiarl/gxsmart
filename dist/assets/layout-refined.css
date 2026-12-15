@@ -942,3 +942,10 @@ html body .hx-vt-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12
 @media (max-width:379px){.hx-card-media{flex-basis:34%}.hx-card-d{font-size:13.5px}}
 .hx-card-row{flex:0 0 auto}
 @media (max-width:767px){.hx-card-body{padding:12px 12px 12px 14px}.hx-card-t{font-size:16px}.hx-card-d{font-size:13.5px;line-height:1.42}.hx-card-media{flex-basis:40%}.hx-card-go{width:18px;height:18px}}
+
+/* Hero: botões abaixo do texto (pedido da cliente, 15/12) */
+html body .hero-bottom{display:block;max-width:none}
+html body .hero-bottom .hero-actions{margin-top:clamp(22px,2.2vw,32px);flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 36px}
+@media (max-width:639px){html body .hero-bottom .hero-actions{flex-direction:column;align-items:flex-start;gap:16px}}
+/* Hero: título de 4 linhas mais longo (15/12) — tamanho limitado para não invadir a arte do GX */
+@media (min-width:900px){html body .hero h1{font-size:clamp(46px,4.7vw,92px)}}

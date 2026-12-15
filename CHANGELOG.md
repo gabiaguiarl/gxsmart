@@ -2,6 +2,17 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 15/12/2026 — Novo texto do hero e imagens dos serviços enviadas pela cliente
+
+- Hero:
+  - Título: "TECNOLOGIA INTELIGENTE. / ESTRATÉGIA DIGITAL. / RESULTADOS REAIS."
+  - Subtítulo: "Criamos sites, lojas virtuais e estratégias digitais para sua empresa vender mais."
+  - Botões abaixo do texto: lado a lado no computador, empilhados no celular.
+  - Removida a linha "GX SMART — TECNOLOGIA EM MOVIMENTO".
+  - No computador, o título tem tamanho limitado para não cobrir a arte do GX.
+- Serviços: novas imagens enviadas pela cliente nos cards de E-commerce, Gestão de tráfego, Landing pages, Social media, Marketplaces e Identidade visual (`assets/servicos-cards/*-v*.webp`, 760px).
+- Testes: 11/11.
+
 ## 14/12/2026 — Serviços no modelo da cliente (cards com imagem)
 
 - Soluções segue o modelo aprovado pela cliente:

@@ -21,7 +21,7 @@ test('solutions: 3 categories, every service page linked, the rest goes to the c
 });
 
 test('hero: objective description, two CTAs and no removed blocks', () => {
-  assert.ok(html.includes('Transformamos produtos e marcas em oportunidades de venda com marketplaces, lojas virtuais, marketing e produção digital.'));
+  assert.ok(html.includes('Criamos sites, lojas virtuais e estratégias digitais para sua empresa vender mais.'));
   assert.match(html, /<a class="button" href="#contato">INICIAR UM PROJETO/);
   assert.match(html, /<a class="text-link" href="#expertise">CONHECER SERVIÇOS/);
   ['class="sales"', 'SEU PRODUTO', 'hero-services', 'hero-marquee', 'hero-foot', 'hero-hud'].forEach((t) => assert.ok(!html.includes(t), t));

@@ -62,3 +62,15 @@ Após cada tarefa, acrescentar somente: ID, status, arquivos modificados, teste 
 - RD4d (14/12): Vitrine — de volta a cards individuais (borda fina, sem sombra), 18 ícones autorais 32×32 (estrutura preta + um elemento roxo, GLYPH em secoes.js) no lugar do ponto roxo; 5 destaques mantidos. ~525px em 1440. 11/11. Sem commit.
 - RD5 (14/12): Serviços v8 no modelo enviado pela cliente — 4×2 destaques (Sites, E-commerce, Gestão de tráfego, Landing, Social, Marketplaces, Identidade visual, Audiovisual) com imagens recortadas do próprio modelo (assets/servicos-cards/*.webp, ~360px), título, descrição do modelo e seta roxa; filtros com sublinhado roxo e "Ver todos os serviços". 10 serviços sem imagem usam ícone autoral em área clara (pendente: imagens no mesmo estilo). Celular: cards horizontais. 11/11. Sem commit.
 - RD5b (14/12): Card Marketplaces com a imagem enviada pela cliente (servicos-cards/marketplaces-v2.webp, 760px, 29KB). Sem commit.
+- RD5c (14/12): Card Identidade visual com a imagem enviada pela cliente (servicos-cards/marca-v2.webp, 760px). Sem commit.
+- RD5d (15/12): Card Gestão de tráfego com a imagem enviada pela cliente (servicos-cards/trafego-v5.webp; v2–v4 substituídas). Sem commit.
+- RD5e (15/12): Card Social media com a imagem enviada pela cliente (servicos-cards/social-v2.webp). Sem commit.
+- RD5f (15/12): Card Marketplaces com nova imagem da cliente (servicos-cards/marketplaces-v3.webp; v2 substituída). Sem commit.
+- RD5g (15/12): Card E-commerce com a imagem enviada pela cliente (servicos-cards/loja-v2.webp). Sem commit.
+- RD5h (15/12): Card Landing pages com a imagem enviada pela cliente (servicos-cards/landing-v2.webp). Sem commit.
+- RD5i (15/12): Card Identidade visual com nova imagem da cliente (servicos-cards/marca-v3.webp; v2 substituída). Sem commit.
+- RD6 (15/12): Hero, a pedido da cliente: título "TECNOLOGIA / PARA O SEU / NEGÓCIO / CRESCER." e subtítulo "Criamos sites, lojas virtuais e estratégias digitais para sua empresa vender mais." (render.js, dist/index.html, bundle). Sem commit.
+- RD6b (15/12): Hero — botões abaixo do subtítulo (lado a lado no desktop, empilhados no celular); CSS em layout-refined.css. Sem commit.
+- RD6c (15/12): Hero — título trocado para "CRIAMOS SOLUÇÕES. / DESENVOLVEMOS / TECNOLOGIA. / IMPULSIONAMOS NEGÓCIOS." (vazado na última); fonte limitada a clamp(44px,4.3vw,84px) a partir de 900px para não invadir a arte do GX. Sem commit.
+- RD6d (15/12): Hero — título final "TECNOLOGIA INTELIGENTE. / ESTRATÉGIA DIGITAL. / RESULTADOS REAIS." (3 linhas, vazado na última); fonte ≥900px clamp(46px,4.7vw,92px). Sem commit.
+- RD6e (15/12): Hero — removida a linha "GX SMART — TECNOLOGIA EM MOVIMENTO" (render.js, dist/index.html, bundle) e a animação GSAP dela no bundle. Sem commit.

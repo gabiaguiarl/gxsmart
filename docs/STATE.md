@@ -115,3 +115,5 @@ Após cada tarefa, acrescentar somente: ID, status, arquivos modificados, teste 
 - Publicado (16/12): RD8–RD13g no GitHub; imagens substituídas (trafego-v2..v4, marketplaces, marca-v2, chatbot-hero) ficam só locais.
 - RD14 (16/12): perguntas frequentes das 20 páginas de serviço reescritas (6–7 por página, respostas diretas "Sim/Não", sem preços/prazos/garantias); padrão por página: contratação individual, investimento e orçamento (faqPadrao em dados.js). Sem commit.
 - Publicado (16/12): RD14 (perguntas frequentes) no GitHub.
+- Deploy (16/12): commit ff084e4 publicado em https://novo.gxsmart.com.br pela API da Hostinger (125 arquivos, zip 4,1 MB); home, /sobre/ e páginas de serviço respondem 200.
+- RD15 (16/12): rodapé reorganizado (A GX Smart, Nossos serviços com links reais, Atendimento em botões, Fale conosco com rótulos, Endereço com Maps/Waze, ícone do Instagram); novo cartão virtual /cartao-virtual/ (scripts/gerar-cartao.mjs, src/cartao/cartao.css, gx-smart.vcf). Só dados reais; sem horário nem CNPJ. Sem commit.

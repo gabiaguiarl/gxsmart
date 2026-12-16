@@ -2,6 +2,20 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 16/12/2026 — Rodapé mais intuitivo e cartão virtual da GX
+
+- Rodapé (home, Sobre e páginas de serviço):
+  - Colunas: A GX Smart, Nossos serviços (links para as páginas), Atendimento, Fale conosco e Endereço.
+  - Atendimento em botões: Cartão virtual (destaque), Solicitar orçamento e Chamar no WhatsApp.
+  - Contatos com rótulos (WhatsApp, E-mail, Instagram) e "Como chegar" pelo Maps e pelo Waze.
+  - Ícone do Instagram no topo do rodapé.
+  - Corrigidos os links de serviços que não levavam a lugar nenhum.
+- Nova página `/cartao-virtual/`:
+  - Feita para o celular, com Compartilhar, WhatsApp, e-mail, atalhos (Orçamento, Como chegar, Salvar contato, Site completo), serviços, endereço e Instagram.
+  - "Salvar contato" baixa o arquivo `gx-smart.vcf`.
+  - Só dados reais; horário e CNPJ ficam de fora até serem informados.
+- Testes: 13/13.
+
 ## 16/12/2026 — Perguntas frequentes revisadas nas páginas de serviço
 
 - As 20 páginas de serviço ganharam perguntas frequentes novas, com linguagem direta e comercial. Só o texto mudou; o layout é o mesmo.

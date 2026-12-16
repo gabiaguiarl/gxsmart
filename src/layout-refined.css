@@ -966,3 +966,35 @@ html body .hx-about-c h2{margin:0;max-width:15ch}
 @media (max-width:767px){html body .hero+.hx-v7{margin-top:-20px;border-radius:20px 20px 0 0}}
 html body .hx-about.hx-about-c{padding:clamp(48px,5vw,80px) 0 clamp(64px,7vw,104px)}
 @media (max-width:767px){html body .hero+.hx-v7{padding-top:48px}}
+
+/* Rodapé — colunas no modelo aprovado (16/12): atendimento em botões, rótulos nos contatos e "Como chegar" */
+html body .hx-footer .hx-foot-cols{grid-template-columns:.9fr 1.1fr 1.45fr 1.15fr 1.1fr;gap:clamp(24px,2.6vw,44px)}
+.hx-foot-social{display:grid;place-items:center;width:48px;height:48px;margin-left:auto;border-radius:50%;border:1px solid #ffffff40;color:#fff;transition:background .3s,color .3s,border-color .3s}
+.hx-foot-social .hx-ico{width:20px;height:20px}
+.hx-foot-social:hover,.hx-foot-social:focus-visible{background:#fff;color:var(--hx-ink);border-color:#fff}
+.hx-foot-social+.hx-foot-cta{margin-left:0}
+.hx-foot-lbl{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#ffffff66;margin-top:10px}
+.hx-foot-lbl:first-of-type{margin-top:0}
+.hx-foot-talk a,.hx-foot-addr address{color:#fff}
+html body .hx-footer .hx-foot-act{gap:10px}
+html body .hx-footer .hx-foot-act .hx-act{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 14px 10px 10px;border-radius:14px;border:1px solid #ffffff1f;background:#ffffff06;color:#fff;transition:border-color .3s,background .3s,transform .3s var(--hx-ease)}
+.hx-act-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;border:1px solid #ffffff26;color:#c98ff0}
+.hx-act-ico .hx-ico{width:20px;height:20px}
+.hx-act strong{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.hx-act em{display:block;font-style:normal;font-size:12.5px;color:#ffffff8c;margin-top:2px}
+html body .hx-footer .hx-foot-act .hx-act:hover,html body .hx-footer .hx-foot-act .hx-act:focus-visible{border-color:#c98ff080;background:#7809ac1f;transform:translateY(-2px);color:#fff}
+html body .hx-footer .hx-foot-act .hx-act-main{border-color:#7809ac;background:#7809ac2e}
+.hx-act-main .hx-act-ico{background:var(--hx-purple);border-color:var(--hx-purple);color:#fff}
+.hx-act-main strong{color:#e2c2fa}
+.hx-foot-go{display:flex;gap:10px;margin-top:8px}
+html body .hx-footer .hx-foot-go a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid #ffffff26;font-size:14px;color:#fff}
+.hx-foot-go .hx-ico{width:18px;height:18px;color:#c98ff0}
+html body .hx-footer .hx-foot-go a:hover,html body .hx-footer .hx-foot-go a:focus-visible{border-color:#c98ff0;background:#7809ac24}
+@media (max-width:1199px){html body .hx-footer .hx-foot-cols{grid-template-columns:repeat(3,1fr)}html body .hx-footer .hx-foot-cols>.hx-foot-act{grid-column:span 1}}
+@media (max-width:1023px){html body .hx-footer .hx-foot-cols{grid-template-columns:1fr 1fr}html body .hx-footer .hx-foot-cols>.hx-foot-act{grid-column:1/-1;order:-1;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}.hx-foot-act .hx-foot-h{grid-column:1/-1}}
+@media (max-width:767px){
+  html body .hx-footer .hx-foot-cols>.hx-foot-act{grid-template-columns:1fr}
+  html body .hx-footer .hx-foot-cols>div{grid-column:1/-1}
+  html body .hx-footer .hx-foot-cols>div[role=navigation]{grid-column:auto}
+  .hx-foot-social{margin-left:0}
+}

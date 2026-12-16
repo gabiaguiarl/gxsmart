@@ -63,6 +63,8 @@ const page = `<!doctype html>
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="stylesheet" href="${baseCss}">
   <link rel="stylesheet" href="/assets/cartao/cartao.css">
+  <link rel="stylesheet" href="/assets/consentimento/consent.css">
+  <script src="/assets/consentimento/consent.js" defer></script>
 </head>
 <body class="cv-body">
 <main class="cv" aria-labelledby="cv-t">

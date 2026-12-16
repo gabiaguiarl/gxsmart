@@ -75,6 +75,8 @@ const page = `<!doctype html>
   <script>/* revela conteúdo com animação; se o JS falhar, tudo aparece em 3s */document.documentElement.classList.add("sv-js");setTimeout(function(){document.documentElement.classList.add("sv-done")},3000)</script>
   <script type="module" src="/assets/servicos/servico.js"></script>
   <script type="module" src="/assets/home/hx.js"></script>
+  <link rel="stylesheet" href="/assets/consentimento/consent.css">
+  <script src="/assets/consentimento/consent.js" defer></script>
 </head>
 <body class="sv-page sb-page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>

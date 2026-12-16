@@ -124,3 +124,14 @@ fs.writeFileSync(P(f), s);
 console.log('Ordem: hero, serviços, manifesto, portfólio, diferenciais… (Sobre em /sobre/)');
 
 console.log('Seções aplicadas: soluções, portfólio, diferenciais, metodologia, contato, rodapé (bundle, dist/index.html, src/render.js)');
+
+// Aviso de cookies (LGPD) na home: CSS + script antes de </head>, uma vez só.
+{
+  const fIdx = path.join(ROOT, 'dist/index.html');
+  let h = fs.readFileSync(fIdx, 'utf8');
+  if (!h.includes('/assets/consentimento/consent.js')) {
+    h = h.replace('</head>', '  <link rel="stylesheet" href="/assets/consentimento/consent.css">\n  <script src="/assets/consentimento/consent.js" defer></script>\n</head>');
+    fs.writeFileSync(fIdx, h);
+    console.log('Aviso de cookies ligado na home.');
+  }
+}

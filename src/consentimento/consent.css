@@ -1,0 +1,23 @@
+/* GX Smart — aviso de cookies */
+.gxc{position:fixed;z-index:2147483000;left:20px;bottom:20px;width:min(440px,calc(100vw - 40px));opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;font-family:"Space Grotesk",Arial,sans-serif}
+.gxc.is-on{opacity:1;transform:none}
+.gxc-box{background:#121018;color:#fff;border:1px solid #ffffff1f;border-radius:20px;padding:22px 22px 18px;box-shadow:0 30px 70px -30px #000,0 0 0 1px #00000060}
+.gxc-t{margin:0 0 8px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.gxc-p{margin:0;font-size:14px;line-height:1.55;color:#ffffffc7}
+.gxc-p a{color:#c98ff0;text-decoration:underline;text-underline-offset:3px}
+.gxc-prefs{display:grid;gap:8px;margin-top:16px}
+.gxc-prefs[hidden]{display:none}
+.gxc-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid #ffffff1c;border-radius:12px;cursor:pointer}
+.gxc-opt strong{display:block;font-size:14px;font-weight:600}
+.gxc-opt em{display:block;font-style:normal;font-size:12.5px;color:#ffffff8c;margin-top:2px}
+.gxc-opt input{flex:none;width:20px;height:20px;accent-color:#7809ac;cursor:pointer}
+.gxc-opt input:disabled{cursor:not-allowed;opacity:.7}
+.gxc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.gxc-b{flex:1 1 auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 14px/1 "Space Grotesk",Arial,sans-serif;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.gxc-ghost{background:transparent;color:#fff;border:1px solid #ffffff38}
+.gxc-ghost:hover,.gxc-ghost:focus-visible{border-color:#fff;background:#ffffff12}
+.gxc-main{background:#7809ac;color:#fff;border:1px solid #7809ac}
+.gxc-main:hover,.gxc-main:focus-visible{background:#8f1fc4;border-color:#8f1fc4}
+.gxc :focus-visible{outline:2px solid #c98ff0;outline-offset:2px}
+@media (max-width:520px){.gxc{left:10px;right:10px;bottom:10px;width:auto}.gxc-box{padding:18px 16px 14px}.gxc-b{flex:1 1 100%}.gxc-main{order:-1}}
+@media (prefers-reduced-motion:reduce){.gxc{transition:none}}

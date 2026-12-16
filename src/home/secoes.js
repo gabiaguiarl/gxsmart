@@ -313,7 +313,7 @@ export function footerSection() {
 <a class="hx-foot-cta" href="${WA}" target="_blank" rel="noopener noreferrer">Vamos conversar ${ico2(I.out)}<span class="hx-sr"> (abre o WhatsApp em nova aba)</span></a>
 </div>
 <div class="hx-foot-cols">
-<div role="navigation" aria-label="Rodapé — a GX"><span class="hx-foot-h">A GX Smart</span><a href="/sobre/">Quem somos</a><a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div>
+<div role="navigation" aria-label="Rodapé — a GX"><span class="hx-foot-h">A GX Smart</span><a href="/sobre/">Quem somos</a><a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a><a href="https://vagas.gxsmart.com.br/" target="_blank" rel="noopener noreferrer">Trabalhe conosco<span class="hx-sr"> (abre em nova aba)</span></a></div>
 <div role="navigation" aria-label="Rodapé — serviços"><span class="hx-foot-h">Nossos serviços</span><a href="/servicos/desenvolvimento-de-sites/">Sites institucionais</a><a href="/servicos/e-commerce/">E-commerce</a><a href="/servicos/gestao-de-trafego/">Gestão de tráfego</a><a href="/servicos/marketplaces/">Marketplaces</a><a href="/servicos/social-media/">Social media</a><a href="/servicos/">Todos os serviços</a></div>
 <div class="hx-foot-act"><span class="hx-foot-h">Atendimento</span>
 <a class="hx-act hx-act-main" href="/cartao-virtual/"><span class="hx-act-ico">${ico2(FI.card)}</span><span><strong>Cartão virtual</strong><em>Salve nosso contato</em></span></a>
@@ -323,6 +323,6 @@ export function footerSection() {
 <div class="hx-foot-talk"><span class="hx-foot-h">Fale conosco</span><span class="hx-foot-lbl">WhatsApp</span><a href="${WA}" target="_blank" rel="noopener noreferrer">(11) 97708-5852</a><span class="hx-foot-lbl">E-mail</span><a href="mailto:sac@gxsmart.com.br">sac@gxsmart.com.br</a><span class="hx-foot-lbl">Instagram</span><a href="https://www.instagram.com/gxsmartofc/" target="_blank" rel="noopener noreferrer">@gxsmartofc</a></div>
 <div class="hx-foot-addr"><span class="hx-foot-h">Endereço</span><address>R. Dr. Oscar Egydio de Araújo, 526<br>Jardim Silva Teles<br>São Paulo / SP<br>CEP 08160-620</address><span class="hx-foot-lbl">Como chegar</span><div class="hx-foot-go"><a href="${MAPS}" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Google Maps (nova aba)">${ico2(FI.nav)}<span>Maps</span></a><a href="${WAZE}" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Waze (nova aba)">${ico2(FI.waze)}<span>Waze</span></a></div></div>
 </div>
-<div class="hx-foot-bottom"><span>© <span class="hx-year">2026</span> GX Smart. Todos os direitos reservados.</span><a class="back-top hx-top" href="#inicio" aria-label="Voltar ao início">${ico2(I.up)}</a></div>
+<div class="hx-foot-bottom"><span>© <span class="hx-year">2026</span> GX Smart. Todos os direitos reservados.</span><nav class="hx-foot-legal" aria-label="Rodapé — informações legais"><a href="/politica-de-privacidade/">Política de privacidade</a><a href="/termos-de-uso/">Termos de uso</a><a href="/politica-de-privacidade/#cookies" data-cookies>Preferências de cookies</a></nav><a class="back-top hx-top" href="#inicio" aria-label="Voltar ao início">${ico2(I.up)}</a></div>
 </footer>`;
 }

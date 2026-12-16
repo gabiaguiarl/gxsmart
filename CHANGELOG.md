@@ -2,6 +2,20 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 16/12/2026 — Trabalhe conosco, aviso de cookies e páginas legais
+
+- Trabalhe conosco:
+  - Link no rodapé que abre https://vagas.gxsmart.com.br/ em nova aba.
+  - O endereço `/trabalhe-conosco/` redireciona para o portal de vagas.
+- Aviso de cookies (LGPD) em todas as páginas:
+  - Opções: Aceitar todos, Recusar opcionais e Preferências (Essenciais, Análise e Marketing).
+  - A escolha fica guardada no navegador por 12 meses.
+  - O link "Preferências de cookies" no rodapé reabre o aviso.
+  - Opcionais desligados por padrão; hoje o site não usa ferramentas de análise ou marketing.
+- Novas páginas `/politica-de-privacidade/` e `/termos-de-uso/`, com índice lateral e links no rodapé.
+- Texto-base para revisão jurídica; CNPJ fica de fora até ser informado.
+- Testes: 13/13.
+
 ## 16/12/2026 — Rodapé mais intuitivo e cartão virtual da GX
 
 - Rodapé (home, Sobre e páginas de serviço):

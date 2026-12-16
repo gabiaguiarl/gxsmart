@@ -998,3 +998,8 @@ html body .hx-footer .hx-foot-go a:hover,html body .hx-footer .hx-foot-go a:focu
   html body .hx-footer .hx-foot-cols>div[role=navigation]{grid-column:auto}
   .hx-foot-social{margin-left:0}
 }
+/* Rodapé — links legais e preferências de cookies */
+.hx-foot-legal{display:flex;flex-wrap:wrap;gap:6px 22px;margin-right:auto;margin-left:clamp(16px,3vw,40px)}
+html body .hx-footer .hx-foot-legal a{font-size:13px;color:#ffffff99;text-decoration:none;transition:color .25s}
+html body .hx-footer .hx-foot-legal a:hover,html body .hx-footer .hx-foot-legal a:focus-visible{color:#c98ff0}
+@media (max-width:767px){.hx-foot-bottom{flex-wrap:wrap}.hx-foot-legal{order:3;margin:4px 0 0;width:100%}}

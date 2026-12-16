@@ -395,3 +395,20 @@ html body.sv-page .sv-start h2.sv-kicker{color:#c79bea;font-size:13px;line-heigh
 .sv-demo-head .sv-demo-intro{margin:0}
 @media (min-width:1100px){.demo-body{grid-template-columns:1.3fr 1fr}}
 @media (max-width:899px){.sv-demo-head{grid-template-columns:1fr}}
+
+/* Hero (16/12): foto do card do serviço em moldura, com os selos flutuando ao redor */
+.sv-art.sv-art-photo{aspect-ratio:auto;width:min(100%,640px);display:grid;place-items:center;padding:7% 0}
+.sv-art-photo .sv-orbits{position:absolute;inset:-12% -6%;width:112%;height:124%;pointer-events:none}
+.sv-photo{position:relative;width:100%;border-radius:24px;padding:8px;background:linear-gradient(160deg,#ffffff24,#7809ac33 55%,#ffffff0d);box-shadow:0 50px 100px -40px #7809acaa,0 0 0 1px #ffffff14}
+.sv-photo:before{content:"";position:absolute;inset:-18% -10%;z-index:-1;background:radial-gradient(50% 50% at 50% 55%,#7809ac55,#7809ac00 70%);filter:blur(10px)}
+.sv-float.sv-photo img{display:block;width:100%;height:auto;border-radius:18px;mix-blend-mode:normal;animation:none}
+.sv-float.sv-photo{animation:sv-float 7s ease-in-out infinite}
+.sv-art-photo .sv-chip{z-index:2}
+.sv-art-photo .sv-chip-1{left:-5%;top:6%}
+.sv-art-photo .sv-chip-2{right:-5%;top:auto;bottom:22%}
+.sv-art-photo .sv-chip-3{left:6%;bottom:0}
+@media (max-width:899px){.sv-art.sv-art-photo{width:min(100%,520px);padding:5% 0}.sv-art-photo .sv-chip-1{left:0}.sv-art-photo .sv-chip-2{right:0}}
+@media (prefers-reduced-motion:reduce){.sv-float.sv-photo{animation:none}}
+.sv-art-photo .sv-float.sv-photo img{-webkit-mask:none;mask:none;filter:none}
+.sv-page .sv-art-photo~.sv-motif,.sv-page .sv-hero:has(.sv-art-photo) .sv-motif{opacity:.35}
+.sv-art-photo .sv-float.sv-photo{position:relative;inset:auto;display:block;-webkit-mask:none;mask:none}

@@ -14,32 +14,30 @@ const ICO = {
 const svg = (k, cls = 'hx-ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICO[k]}</svg>`;
 
 export function aboutSection() {
-  return `<section class="about section hx-about" id="sobre" aria-labelledby="hx-about-t"><span class="line-wipe" aria-hidden="true"></span>
+  // Versão compacta (15/12): vem depois do portfólio; a mídia de projetos saiu porque o portfólio já os mostra.
+  return `<section class="about section hx-about hx-about-c" id="sobre" aria-labelledby="hx-about-t"><span class="line-wipe" aria-hidden="true"></span>
 <div class="hx-grid">
 <div class="hx-about-copy">
 <p class="hx-kicker hx-rv">Sobre a GX Smart</p>
 <h2 id="hx-about-t" class="hx-rv">Tecnologia, design e estratégia para marcas que <em>evoluem.</em></h2>
-<p class="hx-lead hx-rv">Somos a GX Smart, um estúdio digital que ajuda empresas a transformar produtos, presença digital e estratégias em oportunidades de venda.</p>
-<p class="hx-rv">Da primeira ideia à experiência online, criamos com atenção à identidade de cada negócio e ao relacionamento com quem está do outro lado da tela.</p>
+</div>
+<div class="hx-about-side">
+<p class="hx-lead hx-rv">Somos um estúdio digital que ajuda empresas a transformar produtos, presença digital e estratégias em oportunidades de venda.</p>
 <ul class="hx-facts hx-rv">
 <li>${svg('pin')}<span>Estúdio digital em São Paulo</span></li>
 <li>${svg('grid')}<span>Sites, lojas, marketing e design no mesmo lugar</span></li>
 <li>${svg('chat')}<span>Atendimento direto pelo WhatsApp e e-mail</span></li>
 </ul>
-<div class="hx-actions hx-rv"><a class="hx-btn" href="#projetos">Conheça nossos projetos ${svg('arrow', 'hx-ico hx-ico-sm')}</a><a class="hx-link" href="#contato">Fale com a GX Smart</a></div>
+<a class="hx-link hx-rv" href="#contato">Fale com a GX Smart</a>
 </div>
-<figure class="hx-about-media hx-rv" aria-label="Projetos reais desenvolvidos pela GX Smart">
-<div class="hx-orbit" aria-hidden="true"></div>
-<div class="hx-browser"><div class="hx-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>mdgautomacao.com.br</span></div><img src="/assets/projetos/mdg.webp" width="676" height="529" loading="lazy" decoding="async" alt="Site da MDG Automação desenvolvido pela GX Smart" /></div>
-<div class="hx-phone"><img src="/assets/projetos/samsara.webp" width="400" height="1806" loading="lazy" decoding="async" alt="Loja virtual da Samsara Essence no celular" /></div>
-<figcaption>Projetos reais desenvolvidos pela GX Smart</figcaption>
-</figure>
 </div></section>`;
 }
 
 // Serviços: ícone, título, descrição e destino de cada um.
 // Os 10 com página levam a /servicos/<slug>/; os demais ao formulário com o serviço preenchido.
 const SVC_ICO = {
+  chatbot: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/>',
+  whatsapi: '<path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="m10 10-2 2 2 2M14 10l2 2-2 2"/>',
   site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
   loja: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   landing: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><rect x="8" y="15" width="8" height="3" rx="1"/>',
@@ -69,31 +67,35 @@ const CATEGORIAS = [
     ['site', 'Sites institucionais', 'Sua empresa bem apresentada.', '/servicos/desenvolvimento-de-sites/'],
     ['loja', 'E-commerce', 'Sua loja virtual, do olhar ao pedido.', '/servicos/e-commerce/'],
     ['landing', 'Landing pages', 'Visitas transformadas em contatos.', '/servicos/landing-pages/'],
-    ['sistemas', 'Sistemas e aplicações', 'Ferramentas digitais sob medida.', null],
-    ['cartao', 'Cartões virtuais', 'Seu cartão de visita digital.', null],
-    ['catalogo', 'Catálogos no WhatsApp', 'Seu catálogo no WhatsApp.', null],
+    ['sistemas', 'Sistemas e aplicações', 'Ferramentas digitais sob medida.', '/servicos/sistemas-e-aplicacoes/'],
+    ['cartao', 'Cartões virtuais', 'Seu cartão de visita digital.', '/servicos/cartoes-virtuais/'],
+    ['catalogo', 'Catálogos no WhatsApp', 'Seu catálogo no WhatsApp.', '/servicos/catalogos-no-whatsapp/'],
+    ['chatbot', 'Criação de chatbot', 'Atendimento automático que responde seus clientes 24 horas por dia.', '/servicos/criacao-de-chatbot/'],
+    ['whatsapi', 'WhatsApp integrado ao seu sistema', 'Seu WhatsApp conectado ao site e ao sistema, com mensagens automáticas.', '/servicos/whatsapp-integrado/'],
   ] },
   { id: 'perf', titulo: 'Marketing e performance', curto: 'Marketing', itens: [
     ['trafego', 'Gestão de tráfego pago', 'Campanhas para atrair clientes.', '/servicos/gestao-de-trafego/'],
-    ['ads', 'Google Ads', 'Anúncios no Google na hora da busca.', null],
-    ['seo', 'SEO', 'Seu site mais fácil de encontrar.', null],
-    ['gmn', 'Google Meu Negócio', 'Sua empresa no Google e no Maps.', null],
+    ['ads', 'Google Ads', 'Anúncios no Google na hora da busca.', '/servicos/google-ads/'],
+    ['seo', 'SEO', 'Seu site mais fácil de encontrar.', '/servicos/seo/'],
+    ['gmn', 'Google Meu Negócio', 'Sua empresa no Google e no Maps.', '/servicos/google-meu-negocio/'],
     ['marketing', 'Marketing digital', 'Estratégia para comunicar sua marca.', '/servicos/marketing-digital/'],
     ['social', 'Social media', 'Conteúdo e presença nas redes.', '/servicos/social-media/'],
     ['marketplaces', 'Marketplaces', 'Venda nos maiores marketplaces.', '/servicos/marketplaces/'],
   ] },
   { id: 'design', titulo: 'Design e comunicação', curto: 'Design', itens: [
-    ['marca', 'Identidade visual e branding', 'A personalidade da sua marca.', null],
+    ['marca', 'Identidade visual e branding', 'A personalidade da sua marca.', '/servicos/identidade-visual/'],
     ['design', 'Design digital', 'Artes e layouts para sua marca.', '/servicos/design-digital/'],
-    ['uiux', 'UI/UX design', 'Telas pensadas para quem usa.', null],
+    ['uiux', 'UI/UX design', 'Telas pensadas para quem usa.', '/servicos/ui-ux-design/'],
     ['video', 'Produção audiovisual', 'Vídeos que mostram e contam histórias.', '/servicos/producao-audiovisual/'],
     ['live', 'Lives de vendas', 'Produtos vendidos ao vivo.', '/servicos/lives-de-vendas/'],
   ] },
 ];
-export const NOVOS_SERVICOS_FORM = ['Sistemas e aplicações', 'Cartões virtuais', 'Google Ads', 'SEO', 'Identidade visual e branding', 'UI/UX design'];
+export const NOVOS_SERVICOS_FORM = ['Sistemas e aplicações', 'Cartões virtuais', 'Criação de chatbot', 'WhatsApp integrado ao seu sistema', 'Google Ads', 'SEO', 'Identidade visual e branding', 'UI/UX design'];
 
 // Ícones autorais da vitrine (32×32, traço fino): estrutura em preto e um único elemento roxo (.p) por serviço.
 const GLYPH = {
+  chatbot: '<rect x="6" y="9" width="20" height="15" rx="4"/><path d="M16 9V5.5"/><circle class="p" cx="16" cy="4.5" r="1.3"/><circle class="p" cx="12" cy="16" r="1.6"/><circle class="p" cx="20" cy="16" r="1.6"/><path d="M12.5 20.5h7M3.5 15v3M28.5 15v3"/>',
+  whatsapi: '<path d="M4 26.5 5.6 21.6A10 10 0 1 1 9.6 25z"/><path class="p" d="m12 12.5-2.5 2.5 2.5 2.5M18 12.5l2.5 2.5-2.5 2.5M16.2 11l-1.4 8"/>',
   site: '<rect x="4" y="6" width="24" height="19" rx="2.5"/><path d="M4 11h24"/><circle cx="7.5" cy="8.5" r=".4"/><path d="M9 21h9"/><rect class="p" x="9" y="14" width="10" height="4" rx="1"/>',
   loja: '<path d="M7 11h18l-1.6 15H8.6z"/><path class="p" d="M12 11V9a4 4 0 0 1 8 0v2"/><path d="M12.5 17.5h7"/>',
   landing: '<rect x="8" y="3.5" width="16" height="25" rx="2.5"/><path d="M12 9h8M12 13h5"/><rect class="p" x="12" y="20" width="8" height="3.5" rx="1.75"/>',
@@ -118,9 +120,9 @@ const glyph = (k) => `<svg class="hx-glyph" viewBox="0 0 32 32" fill="none" stro
 // título, descrição curta e seta roxa. Serviços sem imagem usam o ícone autoral numa área clara. Filtros claros (Destaques, Desenvolvimento, Marketing, Design) e "Ver todos os serviços".
 // Sem JS todos os 18 cards ficam visíveis e os filtros não aparecem. O card inteiro é o link (um clique).
 // ordem do modelo: os 8 primeiros formam "Destaques"
-const ORDEM = ['site', 'loja', 'trafego', 'landing', 'social', 'marketplaces', 'marca', 'video', 'marketing', 'design', 'live', 'sistemas', 'ads', 'seo', 'gmn', 'uiux', 'cartao', 'catalogo'];
+const ORDEM = ['site', 'loja', 'trafego', 'landing', 'social', 'marketplaces', 'marca', 'video', 'marketing', 'design', 'live', 'sistemas', 'ads', 'seo', 'gmn', 'uiux', 'cartao', 'catalogo', 'chatbot', 'whatsapi'];
 // imagens e textos do modelo (títulos curtos só na exibição; data-service mantém o nome completo)
-const FOTO = { site: 1, loja: 'loja-v2', trafego: 'trafego-v5', landing: 'landing-v2', social: 'social-v2', marketplaces: 'marketplaces-v3', marca: 'marca-v3', video: 1 };
+const FOTO = { whatsapi: 1, chatbot: 1, uiux: 1, live: 1, design: 1, gmn: 1, seo: 1, ads: 1, marketing: 1, sistemas: 1, cartao: 1, catalogo: 1, site: 1, loja: 'loja-v2', trafego: 'trafego-v6', landing: 'landing-v2', social: 'social-v2', marketplaces: 'marketplaces-v3', marca: 'marca-v4', video: 1 };
 const TITULO = { trafego: 'Gestão de tráfego', marca: 'Identidade visual' };
 const TEXTO = {
   site: 'Presença digital profissional que fortalece a sua marca.',
@@ -161,8 +163,12 @@ export function solutionsSection() {
 ${todos.map(card).join('\n')}
 </ul>
 </div>
-<div class="hx-bridge"><div class="network-transition"><canvas class="net-canvas" aria-hidden="true"></canvas><span>IDEIAS CONECTADAS. POSSIBILIDADES AMPLIADAS.</span></div></div>
 </section>`;
+}
+
+// "Ideias conectadas" (rede em canvas, connect-graph.js): faixa escura entre Projetos e Diferenciais (16/12).
+export function bridgeSection() {
+  return `<div class="hx-bridge"><div class="network-transition"><canvas class="net-canvas" aria-hidden="true"></canvas><span>IDEIAS CONECTADAS. POSSIBILIDADES AMPLIADAS.</span></div></div>`;
 }
 
 // ═══ Etapa 2 — Portfólio (parede de logos) e Diferenciais ("você é o centro") ═══
@@ -296,9 +302,9 @@ export function footerSection() {
 <a class="hx-foot-cta" href="${WA}" target="_blank" rel="noopener noreferrer">Vamos conversar ${ico2(I.out)}<span class="hx-sr"> (abre o WhatsApp em nova aba)</span></a>
 </div>
 <div class="hx-foot-cols">
-<div role="navigation" aria-label="Rodapé — navegação"><span class="hx-foot-h">Navegação</span><a href="#inicio">Início</a><a href="#sobre">Sobre a GX</a><a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div>
+<div role="navigation" aria-label="Rodapé — navegação"><span class="hx-foot-h">Navegação</span><a href="#inicio">Início</a><a href="/sobre/">Sobre a GX</a><a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div>
 <div role="navigation" aria-label="Rodapé — serviços"><span class="hx-foot-h">Serviços</span><a href="#servicos-dev">Desenvolvimento digital</a><a href="#servicos-perf">Marketing e performance</a><a href="#servicos-design">Design e comunicação</a></div>
-<div><span class="hx-foot-h">Fale com a GX</span><a href="mailto:sac@gxsmart.com.br">sac@gxsmart.com.br</a><a href="https://wa.me/5511977085852" target="_blank" rel="noopener noreferrer">(11) 97708-5852</a><a href="https://wa.me/5511988663489" target="_blank" rel="noopener noreferrer">(11) 98866-3489</a></div>
+<div><span class="hx-foot-h">Fale com a GX</span><a href="mailto:sac@gxsmart.com.br">sac@gxsmart.com.br</a><a href="https://wa.me/5511977085852" target="_blank" rel="noopener noreferrer">(11) 97708-5852</a></div>
 <div><span class="hx-foot-h">Encontre a GX</span><address>R. Dr. Oscar Egydio de Araújo, 526<br>Jardim Silva Teles · São Paulo / SP<br>CEP 08160-620</address><a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Oscar+Egydio+de+Araújo+526+São+Paulo" target="_blank" rel="noopener noreferrer">Como chegar</a><a href="https://www.instagram.com/gxsmartofc/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://gxsmart.com.br/cartao-virtual/" target="_blank" rel="noopener noreferrer">Cartão virtual</a></div>
 </div>
 <div class="hx-foot-bottom"><span>© <span class="hx-year">2026</span> GX Smart. Todos os direitos reservados.</span><a class="back-top hx-top" href="#inicio" aria-label="Voltar ao início">${ico2(I.up)}</a></div>

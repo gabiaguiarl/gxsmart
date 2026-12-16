@@ -1,0 +1,87 @@
+/* Página /sobre/ — mesma identidade da home e das páginas de serviço:
+   hero escuro, blocos claros com tipografia editorial e roxo só nos detalhes.
+   Diferenciais e Metodologia usam as seções da home (estilos em layout-refined.css). */
+.sb-page{background:#050505}
+
+/* Hero */
+.sb-hero{position:relative;overflow:hidden;color:#fff;padding:clamp(150px,15vw,210px) 0 clamp(80px,9vw,130px);background:radial-gradient(60% 75% at 80% 40%,#7809ac38,#7809ac00 70%),#050505}
+
+.sb-rings{position:absolute;right:-12vw;top:50%;width:min(64vw,760px);transform:translateY(-50%);stroke:#ffffff1c;stroke-width:1;pointer-events:none}
+.sb-rings circle:nth-child(2){stroke:#7809ac66;stroke-dasharray:4 10}
+.sb-hero h1{font-size:clamp(40px,5.6vw,86px);line-height:1.02;letter-spacing:-.045em;font-weight:500;max-width:15ch;margin:18px 0 26px;text-transform:none}
+.sb-hero h1 em{font-style:normal;color:#b56cf0}
+.sb-lead{font-size:clamp(17px,1.4vw,21px);line-height:1.6;color:#d8d2df;max-width:52ch;margin:0 0 34px}
+.sb-hero .sv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px}
+
+/* Blocos claros */
+.sb-who,.sb-mvv{background:#fff;color:#050505;padding:clamp(80px,9vw,140px) 0}
+.sb-mvv{background:var(--hx-paper,#f3f1f8)}
+.sb-purpose .sv-kicker{color:#c79bea}
+.sb-purpose .sv-kicker:before{content:"";width:30px;height:2px;background:#b56cf0}
+.sb-k{color:#6a0897}
+.sb-k:before{content:"";width:30px;height:2px;background:#7809ac}
+.sb-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,110px);align-items:center}
+.sb-page :is(.sb-who,.sb-mvv) h2{font-size:clamp(32px,3.6vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:500;color:#050505;margin:0;max-width:17ch;text-transform:none}
+.sb-who-side>p{font-size:clamp(17px,1.3vw,19px);line-height:1.65;color:#3d3943;margin:0 0 30px;max-width:54ch}
+.sb-facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sb-facts li{display:flex;align-items:center;gap:14px;font-size:16px;color:#050505}
+.sb-facts .sb-ico{flex:none;width:38px;height:38px;padding:9px;border-radius:50%;background:#7809ac14;color:#7809ac}
+
+/* Propósito */
+.sb-purpose{background:radial-gradient(55% 80% at 15% 50%,#7809ac30,#7809ac00 70%),#050505;color:#fff;padding:clamp(90px,10vw,150px) 0;border-top:1px solid #ffffff12}
+.sb-purpose h2{font-size:clamp(30px,3.6vw,56px);line-height:1.12;letter-spacing:-.03em;font-weight:500;max-width:24ch;margin:0;text-transform:none}
+.sb-purpose h2 em{font-style:normal;color:#b56cf0}
+
+/* Missão, visão e valores */
+.sb-mvv h2{margin-bottom:clamp(36px,4vw,56px)!important}
+.sb-mvv-grid{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:16px}
+.sb-card{background:#fff;border:1px solid #05050514;border-radius:16px;padding:clamp(24px,2.4vw,34px);display:flex;flex-direction:column;gap:12px;transition:border-color .4s ease,transform .5s var(--hx-ease,ease)}
+.sb-card:hover{border-color:#7809ac40;transform:translateY(-2px)}
+.sb-card .sb-ico{width:44px;height:44px;padding:10px;border-radius:12px;background:#7809ac12;color:#7809ac;margin-bottom:6px}
+.sb-card h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0;color:#050505;text-transform:none}
+.sb-card p{font-size:16px;line-height:1.6;color:#3d3943;margin:0}
+.sb-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sb-card li{display:grid;gap:2px;padding-left:16px;position:relative}
+.sb-card li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#7809ac}
+.sb-card li strong{font-size:16px;color:#050505;font-weight:600}
+.sb-card li span{font-size:15px;line-height:1.5;color:#55505c}
+
+/* Seções reaproveitadas da home: espaçamento consistente com a página */
+.sb-page .hx-diff,.sb-page .hx-process{scroll-margin-top:90px}
+
+@media (max-width:1023px){
+  .sb-split{grid-template-columns:1fr;align-items:start}
+  .sb-mvv-grid{grid-template-columns:1fr 1fr}
+  .sb-card-v{grid-column:1 / -1}
+  .sb-rings{opacity:.5}
+}
+@media (max-width:767px){
+  .sb-hero{padding:130px 0 70px}
+  .sb-mvv-grid{grid-template-columns:1fr}
+  .sb-hero .sv-actions{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.sb-card{transition:none}.sb-card:hover{transform:none}}
+
+/* Como atendemos (16/12): o jeito próximo da GX Smart em 4 passos */
+.sb-care{background:var(--hx-paper,#f3f1f8);color:#050505;padding:clamp(80px,9vw,140px) 0}
+.sb-care-head{margin-bottom:clamp(36px,4vw,56px)}
+.sb-page .sb-care h2{font-size:clamp(32px,3.6vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:500;color:#050505;margin:0;max-width:18ch;text-transform:none}
+.sb-care h2 em{font-style:normal;color:#7809ac}
+.sb-care-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sb-care-list li{position:relative;background:#fff;border:1px solid #05050514;border-radius:16px;padding:clamp(24px,2.2vw,32px);display:flex;flex-direction:column;gap:10px;transition:border-color .4s ease,transform .5s var(--hx-ease,ease)}
+.sb-care-list li:hover{border-color:#7809ac40;transform:translateY(-2px)}
+.sb-care-n{position:absolute;top:22px;right:24px;font-size:13px;letter-spacing:.1em;color:#7809ac;font-weight:600}
+.sb-care-list .sb-ico{width:46px;height:46px;padding:11px;border-radius:50%;background:#7809ac12;color:#7809ac;margin-bottom:8px}
+.sb-care-list h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:0;color:#050505;text-transform:none}
+.sb-care-list p{font-size:16px;line-height:1.6;color:#3d3943;margin:0}
+
+@media (max-width:1023px){.sb-care-list{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.sb-care-list{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sb-care-list li{transition:none}.sb-care-list li:hover{transform:none}}
+
+/* Título do topo em caixa alta (16/12), no ritmo do Hero da home */
+.sb-page .sb-hero h1{text-transform:uppercase;font-size:clamp(38px,5.2vw,82px);line-height:.98;letter-spacing:-.04em;max-width:16ch}
+
+/* 16/12: fundo claro neutro-frio (lilás bem suave) no lugar do bege, só nesta página */
+.sb-page{--sb-soft:#f3f1f8}
+.sb-care,.sb-mvv,.sb-page .hx-process{background:var(--sb-soft)!important}

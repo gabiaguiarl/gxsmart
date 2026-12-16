@@ -16,10 +16,9 @@ const { projects, services, complementaryServices } = await import(pathToFileURL
 const OPCOES = [...services.map((x) => x[0]), ...complementaryServices, ...home.NOVOS_SERVICOS_FORM];
 
 const SECTIONS = [
-  { id: 'sobre', open: '<section class="about section', html: home.aboutSection(), call: '${aboutSection()}' },
   { id: 'solucoes', open: '<section class="expertise section', html: home.solutionsSection(), call: '${solutionsSection()}' },
   { id: 'portfolio', open: '<section class="portfolio section', html: home.portfolioSection(projects), call: '${portfolioSection(projects)}' },
-  { id: 'diferenciais', open: '<section class="difference section', html: home.differenceSection(), call: '${differenceSection()}' },
+  { id: 'diferenciais', open: '<section class="difference section', html: home.bridgeSection() + '\n' + home.differenceSection(), call: '${bridgeSection()}\n${differenceSection()}' },
   { id: 'metodologia', open: '<section class="process section', html: home.processSection(), call: '${processSection()}' },
   { id: 'contato', open: '<section class="contact section', html: home.contactSection(OPCOES), call: '${contactSection([...services.map(s=>s[0]),...complementaryServices,...NOVOS_SERVICOS_FORM])}' },
   { id: 'rodape', open: '<footer class="section"', close: '</footer>', html: home.footerSection(), call: '${footerSection()}' },
@@ -80,7 +79,8 @@ fs.writeFileSync(P(f), s);
 // 3) Fonte: render.js usa as mesmas funções.
 f = 'src/render.js'; s = fs.readFileSync(P(f), 'utf8');
 s = s.replace(/^import \{[^}]*\} from '\.\/home\/secoes\.js';\n/m, '');
-s = s.replace(/^(import [^\n]*\n)/, `$1import { aboutSection, solutionsSection, portfolioSection, differenceSection, processSection, contactSection, footerSection, NOVOS_SERVICOS_FORM } from './home/secoes.js';\n`);
+s = s.replace(/^(import [^\n]*\n)/, `$1import { solutionsSection, portfolioSection, bridgeSection, differenceSection, processSection, contactSection, footerSection, NOVOS_SERVICOS_FORM } from './home/secoes.js';\n`);
+if (!s.includes('${bridgeSection()}')) s = s.replace('${differenceSection()}', '${bridgeSection()}\n${differenceSection()}');
 for (const { id, open, call, close = '</section>' } of SECTIONS) {
   if (s.includes(call)) continue;
   const a = s.indexOf(open); if (a < 0) throw new Error(`render.js: ${id}`);
@@ -89,4 +89,38 @@ for (const { id, open, call, close = '</section>' } of SECTIONS) {
 }
 s = s.replace("${complementaryServices.map(s=>`<option>${s}</option>`).join('')}</select>", "${complementaryServices.map(s=>`<option>${s}</option>`).join('')}${NOVOS_SERVICOS_FORM.map(s=>`<option>${s}</option>`).join('')}</select>");
 fs.writeFileSync(P(f), s);
-console.log('Seções aplicadas: sobre, soluções, portfólio, diferenciais, metodologia, contato, rodapé (bundle, dist/index.html, src/render.js)');
+// 4) Ordem da home (15/12): serviços logo após o Hero; o "Sobre" saiu da home e virou a página /sobre/
+//    (scripts/gerar-sobre.mjs);
+//    a faixa "TECNOLOGIA. CRIATIVIDADE. RESULTADOS." sai (repetia a mensagem do Hero).
+const RAIL_OLD = /\[\["\.hero","Início"\],\["\.about","Estúdio"\],\["\.expertise","Serviços"\],\["\.manifesto","Manifesto"\],\["\.portfolio","Projetos"\],/;
+const RAIL_NEW = '[[".hero","Início"],[".expertise","Serviços"],[".manifesto","Manifesto"],[".portfolio","Projetos"],';
+const RAIL_MID = '[".portfolio","Projetos"],[".about","Estúdio"],';
+const NAV_OLD = '<a href="#sobre">O estúdio</a><a href="#expertise">Serviços</a><a href="#projetos">Projetos</a>';
+const NAV_MID = '<a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="#sobre">O estúdio</a>';
+const NAV_NEW = '<a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="/sobre/">Sobre</a>';
+function reorder(src, file, kinetic) {
+  const cut = (id) => { const a = src.indexOf(`<!--gx:${id}-->`), m2 = `<!--/gx:${id}-->`, b = src.indexOf(m2, a) + m2.length; if (a < 0) throw new Error(`${file}: ${id}`); const blk = src.slice(a, b); src = src.slice(0, a) + src.slice(b); return blk; };
+  if (src.includes('<!--gx:sobre-->')) { cut('sobre'); src = src.replace(/(<!--\/gx:portfolio-->)\n(?=\n|<)/, '$1'); }
+  if (kinetic && src.includes(kinetic)) src = src.replace(kinetic, '');
+  return src.split(NAV_OLD).join(NAV_NEW).split(NAV_MID).join(NAV_NEW);
+}
+f = 'dist/assets/index-CBogC_Xj.js'; s = fs.readFileSync(P(f), 'utf8');
+s = reorder(s, f, '\n${Ku(["TECNOLOGIA.","CRIATIVIDADE.","RESULTADOS."])}').replace(RAIL_OLD, RAIL_NEW).replace(RAIL_MID, '[".portfolio","Projetos"],');
+// sem a seção .about, a linha animada dela não tem mais gatilho
+if (!s.includes('function Pf(){if(!document.querySelector(".about"))return;')) s = once(s, 'function Pf(){', 'function Pf(){if(!document.querySelector(".about"))return;', f);
+fs.writeFileSync(P(f), s);
+f = 'dist/index.html'; s = fs.readFileSync(P(f), 'utf8');
+s = s.replace(/\n<section class="statement"[\s\S]*?<\/section>/, '');
+s = reorder(s, f);
+s = s.replace(/<span class="rail-tick" data-target="\.about"><b>0\d<\/b><em>Estúdio<\/em><\/span>/, '');
+s = s.replace(/<span class="rail-tick" data-target="(\.[a-z]+)"><b>0\d<\/b>/g, ((n) => (m, t) => `<span class="rail-tick" data-target="${t}"><b>${String(n++).padStart(2, '0')}</b>`)(0));
+fs.writeFileSync(P(f), s);
+f = 'src/render.js'; s = fs.readFileSync(P(f), 'utf8');
+s = s.replace("${aboutSection()}\n${kineticStatement(['TECNOLOGIA.','CRIATIVIDADE.','RESULTADOS.'])}\n", '').replace('${portfolioSection(projects)}\n${aboutSection()}', '${portfolioSection(projects)}');
+s = s.replace(",['.about','Estúdio']", '');
+s = s.replace('<a href="#inicio">Início</a><a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre a GX</a><a class="nav-cta" href="#contato">Contato ${arrow}</a>', '<a href="#expertise">Serviços</a><a href="#projetos">Projetos</a><a href="/sobre/">Sobre</a><a class="nav-cta" href="#contato">Vamos conversar ${arrow}</a>');
+s = s.replace("[['.hero','Início'],['.about','Estúdio'],['.expertise','Serviços'],['.manifesto','Manifesto'],['.portfolio','Projetos'],", "[['.hero','Início'],['.expertise','Serviços'],['.manifesto','Manifesto'],['.portfolio','Projetos'],['.about','Estúdio'],");
+fs.writeFileSync(P(f), s);
+console.log('Ordem: hero, serviços, manifesto, portfólio, diferenciais… (Sobre em /sobre/)');
+
+console.log('Seções aplicadas: soluções, portfólio, diferenciais, metodologia, contato, rodapé (bundle, dist/index.html, src/render.js)');

@@ -74,3 +74,42 @@ Após cada tarefa, acrescentar somente: ID, status, arquivos modificados, teste 
 - RD6c (15/12): Hero — título trocado para "CRIAMOS SOLUÇÕES. / DESENVOLVEMOS / TECNOLOGIA. / IMPULSIONAMOS NEGÓCIOS." (vazado na última); fonte limitada a clamp(44px,4.3vw,84px) a partir de 900px para não invadir a arte do GX. Sem commit.
 - RD6d (15/12): Hero — título final "TECNOLOGIA INTELIGENTE. / ESTRATÉGIA DIGITAL. / RESULTADOS REAIS." (3 linhas, vazado na última); fonte ≥900px clamp(46px,4.7vw,92px). Sem commit.
 - RD6e (15/12): Hero — removida a linha "GX SMART — TECNOLOGIA EM MOVIMENTO" (render.js, dist/index.html, bundle) e a animação GSAP dela no bundle. Sem commit.
+- RD5j (15/12): Card Sistemas e aplicações com a imagem enviada pela cliente (servicos-cards/sistemas.webp). Sem commit.
+- RD5k (15/12): Card Cartões virtuais com a imagem enviada pela cliente (servicos-cards/cartao.webp). Sem commit.
+- RD5l (15/12): Card Catálogos no WhatsApp com a imagem enviada pela cliente (servicos-cards/catalogo.webp). Sem commit.
+- RD5m (15/12): Card Marketing digital com a imagem enviada pela cliente (servicos-cards/marketing.webp). Sem commit.
+- RD5n (15/12): Card Google Ads com a imagem enviada pela cliente (servicos-cards/ads.webp). Sem commit.
+- RD5o (15/12): Card SEO com a imagem enviada pela cliente (servicos-cards/seo.webp). Sem commit.
+- RD5p (15/12): Card Google Meu Negócio com a imagem enviada pela cliente (servicos-cards/gmn.webp). Sem commit.
+- RD5q (15/12): Card Design digital com a imagem enviada pela cliente (servicos-cards/design.webp). Sem commit.
+- RD5r (15/12): Card Lives de vendas com a imagem enviada pela cliente (servicos-cards/live.webp). Sem commit.
+- RD5s (15/12): Card UI/UX design com a imagem enviada pela cliente (servicos-cards/uiux.webp). Agora os 18 serviços têm imagem. Sem commit.
+- RD5t (15/12): Card Gestão de tráfego com nova imagem Google + Meta (servicos-cards/trafego-v6.webp; v5 substituída). Sem commit.
+- RD7 (15/12): Nova ordem da home — Hero > Serviços > Manifesto > Portfólio > Sobre (compacto, sem a mídia de projetos) > Diferenciais > Metodologia > Contato. Removida a faixa "TECNOLOGIA. CRIATIVIDADE. RESULTADOS." (repetia o Hero). Menu: Serviços, Projetos, O estúdio; trilho lateral renumerado. Serviços sobem sobre o Hero com cantos arredondados (margin-top -28px). Passo 4 em scripts/aplicar-home.mjs; teste de ordem em render.test.js (12/12). Sem commit.
+- RD8 (15/12): "Sobre" saiu da home e virou /sobre/ (scripts/gerar-sobre.mjs + src/sobre/sobre.css → dist/sobre/, dist/assets/sobre/): hero, Quem somos, Propósito, Missão/Visão/Valores (textos propostos — revisar com a cliente), Diferenciais e Metodologia (mesmas seções da home) e CTA. Menu: Serviços, Projetos, Sobre (/sobre/); trilho sem "Estúdio"; rodapé "Sobre a GX" → /sobre/. Páginas de serviço regeneradas (gerar-servicos) para herdar o menu e o rodapé atuais. Pendente conhecido: links do rodapé /#servicos-dev|perf|design não têm alvo (anterior a esta etapa). Sem commit.
+- RD8b (16/12): /sobre/ humanizado a pedido da cliente — novo título ("Tecnologia feita de perto…"), "Pessoas por trás de cada tela", bloco "Como atendemos" (A gente liga, Vamos até você, Entendemos a essência, Ficamos por perto), propósito/missão/visão/valores reescritos com foco em proximidade e visitas presenciais. Sem commit.
+- RD8c (16/12): /sobre/ com tom mais profissional (sem "a gente"; cards "Conversa inicial", "Visita presencial", "Imersão na essência", "Acompanhamento próximo"; valores e missão/visão revisados) e título do hero em caixa alta: "TECNOLOGIA FEITA DE PERTO PARA O SEU NEGÓCIO." Sem commit.
+- RD9 (16/12): faixa "Ideias conectadas" (bridgeSection em secoes.js) saiu do fim de Serviços e foi para entre Projetos e Diferenciais (aplicar-home: diferenciais = bridge + difference). Bege removido do site: --hx-paper #f6f4f0 → #f3f1f8 (lilás frio), campo do formulário idem; /sobre/ e páginas de serviço regeneradas. Fundo do logo Samsara (marca) mantido. Sem commit.
+- RD10 (16/12): número (11) 98866-3489 removido do site (rodapé em secoes.js → home, /sobre/ e páginas de serviço); teste novo garante a ausência. Backups .before-* rastreados ainda contêm o número (não apagados). Sem commit.
+- RD11 (16/12): 2 cards novos em Desenvolvimento — "Criação de chatbot" e "WhatsApp integrado ao seu sistema" (API do WhatsApp em linguagem simples); ícones autorais (sem foto ainda), opções no formulário. Total 20 serviços. Sem commit.
+- RD11b (16/12): imagens dos cards novos — chatbot.webp e whatsapi.webp (760px). Todos os 20 serviços com foto. Sem commit.
+- RD12 (16/12): hero das 10 páginas de serviço usa a foto do card da home (FOTO_CARD em gerar-servicos.mjs) em moldura com brilho roxo, selos ao redor e órbitas; og:image/preload apontam para a foto. Arte 3D antiga (assets/*/…-composition.webp) não é mais usada no hero. site.webp tem só 362px (fica levemente suave). Sem commit.
+- RD12b (16/12): hero de /servicos/desenvolvimento-de-sites/ usa site-hero.webp (1280px, enviada pela cliente); o card da home segue com site.webp. Sem commit.
+- RD12c (16/12): hero de /servicos/e-commerce/ usa loja-hero.webp (1280px, enviada pela cliente); card da home segue com loja-v2. Sem commit.
+- RD12d (16/12): hero de /servicos/gestao-de-trafego/ usa trafego-hero.webp (1280px, enviada pela cliente); card da home segue com trafego-v6. Sem commit.
+- RD12e (16/12): hero de /servicos/landing-pages/ usa landing-hero.webp (1280px, enviada pela cliente); card da home segue com landing-v2. Sem commit.
+- RD12f (16/12): hero de /servicos/social-media/ usa social-hero.webp (1280px, enviada pela cliente); card da home segue com social-v2. Sem commit.
+- RD12g (16/12): hero de /servicos/marketplaces/ usa marketplaces-hero.webp (1280px, enviada pela cliente); card da home segue com marketplaces-v3. Sem commit.
+- RD12h (16/12): card "Identidade visual" da home trocado para marca-v4.webp (enviada pela cliente). Não existe página /servicos/ de identidade visual; marca-v3 fica local. Sem commit.
+- RD12i (16/12): hero de /servicos/producao-audiovisual/ usa video-hero.webp (1280px, enviada pela cliente); card da home segue com video.webp. Sem commit.
+- RD12j (16/12): hero de /servicos/marketing-digital/ usa marketing-hero.webp (1280px, enviada pela cliente); card da home segue com marketing.webp. Sem commit.
+- RD12k (16/12): hero de /servicos/design-digital/ usa design-hero.webp (1280px, enviada pela cliente); card da home segue com design.webp. Sem commit.
+- RD12l (16/12): hero de /servicos/lives-de-vendas/ usa live-hero.webp (1280px, enviada pela cliente). As 10 páginas de serviço agora têm imagem própria no hero. Sem commit.
+- RD13 (16/12): nova página /servicos/sistemas-e-aplicacoes/ (dados.js kind systems, hero sistemas-hero.webp 1280px). Textos provisórios sem promessas — revisar com a cliente. Card "Sistemas e aplicações" da home agora leva à página. 11 páginas de serviço. Sem commit.
+- RD13b (16/12): novas páginas /servicos/google-ads/, /servicos/seo/ e /servicos/google-meu-negocio/ (ads-hero, seo-hero, gmn-hero 1280px), textos provisórios a revisar; cards da home levam às páginas. 14 páginas de serviço. Sem commit.
+- RD13c (16/12): nova página /servicos/ui-ux-design/ (uiux-hero.webp 1280px), textos provisórios; card da home leva à página. 15 páginas de serviço. Sem commit.
+- RD13d (16/12): nova página /servicos/cartoes-virtuais/ (cartao-hero.webp 1280px), textos provisórios; card da home leva à página. 16 páginas de serviço. Sem commit.
+- RD13e (16/12): novas páginas /servicos/criacao-de-chatbot/ (chatbot-hero.webp, da imagem do card) e /servicos/catalogos-no-whatsapp/ (catalogo-hero.webp), textos provisórios; cards da home levam às páginas. 18 páginas de serviço. Sem commit.
+- RD13f (16/12): hero de /servicos/criacao-de-chatbot/ trocado para chatbot-hero-v2.webp (enviada pela cliente); chatbot-hero.webp fica local, sem uso. Sem commit.
+- RD13g (16/12): novas páginas /servicos/whatsapp-integrado/ (whatsapi-hero.webp) e /servicos/identidade-visual/ (marca-hero.webp), textos provisórios. Agora os 20 cards da home têm página própria (20 páginas de serviço). Sem commit.
+- Publicado (16/12): RD8–RD13g no GitHub; imagens substituídas (trafego-v2..v4, marketplaces, marca-v2, chatbot-hero) ficam só locais.

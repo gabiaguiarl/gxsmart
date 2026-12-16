@@ -2,6 +2,27 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 16/12/2026 — Página Sobre, novos serviços e páginas para todos os cards
+
+- Nova página `/sobre/`:
+  - Título do topo em maiúsculas: "TECNOLOGIA FEITA DE PERTO PARA O SEU NEGÓCIO."
+  - Seções: Quem somos, Como atendemos, Propósito, Missão/Visão/Valores, Diferenciais, Metodologia e chamada para contato.
+- Home:
+  - O bloco "Sobre a GX Smart" saiu da home; no menu, "O estúdio" virou "Sobre" e leva a `/sobre/`.
+  - Os serviços vêm logo depois do hero.
+  - A faixa "Ideias conectadas. Possibilidades ampliadas." fica entre Projetos e Diferenciais.
+  - Fundo bege trocado por lilás claro (`#f3f1f8`) em todo o site.
+  - Removido o número (11) 98866-3489.
+- Serviços:
+  - Dois cards novos: Criação de chatbot e WhatsApp integrado ao seu sistema.
+  - Imagens novas enviadas pela cliente nos cards (incluindo Identidade visual v4).
+  - Os 20 cards levam a uma página própria.
+- Páginas de serviço:
+  - Cada uma usa no topo a imagem do serviço, com selos ao redor.
+  - 10 páginas novas, com textos provisórios: Sistemas e aplicações, Google Ads, SEO, Google Meu Negócio, UI/UX design, Cartões virtuais, Criação de chatbot, Catálogos no WhatsApp, WhatsApp integrado e Identidade visual.
+  - Agora são 20 páginas.
+- Testes: 13/13.
+
 ## 15/12/2026 — Novo texto do hero e imagens dos serviços enviadas pela cliente
 
 - Hero:

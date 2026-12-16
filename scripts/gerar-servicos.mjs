@@ -25,6 +25,8 @@ if (!baseCss) throw new Error('CSS base da home não encontrado');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (nome) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, GX Smart! Quero saber mais sobre ${nome}.`)}`;
 const bySlug = Object.fromEntries(SERVICOS.map((s) => [s.slug, s]));
+// Hero (16/12): a mesma foto do card do serviço na home, numa moldura com os selos ao redor.
+const FOTO_CARD = { marketplace: 'marketplaces-hero', commerce: 'loja-hero', live: 'live-hero', marketing: 'marketing-hero', website: 'site-hero', social: 'social-hero', video: 'video-hero', design: 'design-hero', traffic: 'trafego-hero', landing: 'landing-hero', systems: 'sistemas-hero', ads: 'ads-hero', seo: 'seo-hero', gmn: 'gmn-hero', uiux: 'uiux-hero', cartao: 'cartao-hero', chatbot: 'chatbot-hero-v2', catalogo: 'catalogo-hero', whatsapi: 'whatsapi-hero', marca: 'marca-hero' };
 const ART = {
   marketplace: ['/assets/marketplaces/marketplace-composition.webp', 676], commerce: ['/assets/commerce/commerce-composition.webp', 640],
   live: ['/assets/live/live-composition.webp', 678], marketing: ['/assets/marketing/marketing-composition.webp', 640],
@@ -164,7 +166,7 @@ const defaultSections = (s) => `  <section class="sv-what sv-light" aria-labelle
 `;
 
 const pageFor = (s, i) => {
-  const [art, artH] = ART[s.kind];
+  const art = `/assets/servicos-cards/${FOTO_CARD[s.kind]}.webp`;
   const n = String(i + 1).padStart(2, '0');
   const url = `/servicos/${s.slug}/`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'Service', name: s.nome, serviceType: s.tag, description: s.seo,
@@ -210,9 +212,9 @@ ${header}
         <a class="text-link" href="#como-funciona">Ver como funciona <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <div class="sv-art"${s.demo ? '' : ' aria-hidden="true"'}>
+    <div class="sv-art sv-art-photo"${s.demo ? '' : ' aria-hidden="true"'}>
       <svg class="sv-orbits" aria-hidden="true" viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="200"/><circle class="o2" cx="300" cy="300" r="270"/><path class="o3" d="M100 300a200 200 0 0 1 200-200"/></svg>
-      <div class="sv-float" aria-hidden="true"><img src="${art}" width="640" height="${artH}" alt="" fetchpriority="high" decoding="async" /></div>
+      <div class="sv-float sv-photo" aria-hidden="true"><img src="/assets/servicos-cards/${FOTO_CARD[s.kind]}.webp" width="760" height="507" alt="" fetchpriority="high" decoding="async" /></div>
       ${s.pontos.map(([ic, t], k) => s.demo ? `<a class="sv-chip sv-chip-${k + 1}" style="--i:${k}" href="#como-funciona" data-goto="${s.demo.etapas[s.demo.chips[k]].id}" aria-label="Ver ${esc(t)} na demonstração">${icon(ic)}<em>${esc(t)}</em></a>` : `<span class="sv-chip sv-chip-${k + 1}" style="--i:${k}">${icon(ic)}<em>${esc(t)}</em></span>`).join('')}
     </div>
   </section>

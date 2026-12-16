@@ -12,7 +12,7 @@ const html = renderHome();
 
 test('solutions: 3 categories, every service page linked, the rest goes to the contact form', () => {
   const sol = html.slice(html.indexOf('class="expertise section hx-solutions'), html.indexOf('<!--/gx:solucoes-->'));
-  assert.equal((sol.match(/class="hx-card-li"/g) || []).length, 18); assert.equal((sol.match(/ data-top /g) || []).length, 8);
+  assert.equal((sol.match(/class="hx-card-li"/g) || []).length, 20); assert.equal((sol.match(/ data-top /g) || []).length, 8);
   ['marketplaces', 'e-commerce', 'lives-de-vendas', 'marketing-digital', 'desenvolvimento-de-sites', 'social-media', 'producao-audiovisual', 'design-digital', 'gestao-de-trafego', 'landing-pages']
     .forEach((slug) => assert.ok(sol.includes(`href="/servicos/${slug}/"`), slug));
   // serviços sem página levam data-service e existem como opção no formulário
@@ -28,7 +28,7 @@ test('hero: objective description, two CTAs and no removed blocks', () => {
 });
 
 test('decorative motion layers are hidden from assistive tech', () => {
-  ['hero-rings', 'hero-lines', 'manifesto-lines', 'scroll-rail', 'cursor-light', 'line-wipe', 'nature-bg', 'nature-gx', 'gx-fallback', 'statement-meter'].forEach((cls) => {
+  ['hero-rings', 'hero-lines', 'manifesto-lines', 'scroll-rail', 'cursor-light', 'nature-bg', 'nature-gx', 'gx-fallback'].forEach((cls) => {
     const re = new RegExp(`class="${cls}[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="${cls}`);
     assert.match(html, re, cls);
   });
@@ -73,5 +73,19 @@ test('methodology, contact and footer: 6 steps, working form fields, real contac
   assert.equal((html.match(/class="hx-step"/g) || []).length, 6);
   ['id="briefing"', 'name="name"', 'name="email"', 'name="phone"', 'name="service"', 'name="message"', 'class="form-status"'].forEach((t) => assert.ok(html.includes(t), t));
   NOVOS.forEach((n) => assert.ok(html.includes(`<option>${n}</option>`), n));
-  ['mailto:sac@gxsmart.com.br', 'https://wa.me/5511977085852', 'https://wa.me/5511988663489', 'https://www.instagram.com/gxsmartofc/'].forEach((u) => assert.ok(html.includes(u), u));
+  ['mailto:sac@gxsmart.com.br', 'https://wa.me/5511977085852', 'https://www.instagram.com/gxsmartofc/'].forEach((u) => assert.ok(html.includes(u), u));
+});
+
+test('home order: services right after the hero; About lives on /sobre/', () => {
+  const html = renderHome();
+  const at = (t) => { const i = html.indexOf(t); assert.ok(i >= 0, t); return i; };
+  const ordem = ['class="hero"', 'id="expertise"', 'class="manifesto"', 'id="projetos"', 'class="difference', 'class="process', 'id="contato"'].map(at);
+  ordem.slice(1).forEach((v, i) => assert.ok(v > ordem[i], `ordem ${i}`));
+  assert.ok(!html.includes('class="statement"') && !html.includes('id="sobre"'));
+  assert.ok(html.includes('<a href="/sobre/">Sobre</a>'));
+});
+
+test('second WhatsApp number (11) 98866-3489 was removed', () => {
+  const html = renderHome();
+  assert.ok(!html.includes('988663489') && !html.includes('98866-3489'));
 });

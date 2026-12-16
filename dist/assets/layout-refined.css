@@ -490,7 +490,7 @@ html body #expertise :is(.service-more,.service-action,.extra-card):focus-visibl
 
 /* ═══ Redesign premium editorial — base visual + Sobre + Soluções (Etapa 1) ═══
    Seções claras (off-white / branco) com grafite e roxo como destaque. Hero e "Ideias que transformam" intactos. */
-:root{--hx-ink:#050505;--hx-graphite:#16151a;--hx-paper:#f6f4f0;--hx-line:#05050517;--hx-muted:#55505c;--hx-purple:#7809ac;--hx-ease:cubic-bezier(.2,.8,.2,1)}
+:root{--hx-ink:#050505;--hx-graphite:#16151a;--hx-paper:#f3f1f8;--hx-line:#05050517;--hx-muted:#55505c;--hx-purple:#7809ac;--hx-ease:cubic-bezier(.2,.8,.2,1)}
 .hx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);padding-inline:5vw}
 html body .hx-about,html body .hx-solutions{color:var(--hx-ink);padding:clamp(90px,10vw,150px) 0;border:0}
 html body .hx-about{background:var(--hx-paper)}
@@ -734,7 +734,7 @@ html body .hx-form h3{font-size:clamp(24px,2vw,30px);font-weight:500;letter-spac
 html body .hx-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 html body .hx-form label{display:block;font-size:14px;font-weight:500;color:var(--hx-ink);margin:0 0 18px;letter-spacing:0}
 html body .hx-form label small{font-size:13px;font-weight:400;color:var(--hx-muted)}
-html body .hx-form :is(input,select,textarea){display:block;width:100%;margin-top:8px;min-height:50px;padding:12px 14px;font-size:16px;color:var(--hx-ink);background:#f6f4f0;border:1.5px solid transparent;border-radius:12px;transition:border-color .25s,background .25s,box-shadow .25s}
+html body .hx-form :is(input,select,textarea){display:block;width:100%;margin-top:8px;min-height:50px;padding:12px 14px;font-size:16px;color:var(--hx-ink);background:#f3f1f8;border:1.5px solid transparent;border-radius:12px;transition:border-color .25s,background .25s,box-shadow .25s}
 html body .hx-form textarea{min-height:120px;resize:vertical;line-height:1.5}
 html body .hx-form select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237809ac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 html body .hx-form ::placeholder{color:#8a8590}
@@ -949,3 +949,20 @@ html body .hero-bottom .hero-actions{margin-top:clamp(22px,2.2vw,32px);flex-dire
 @media (max-width:639px){html body .hero-bottom .hero-actions{flex-direction:column;align-items:flex-start;gap:16px}}
 /* Hero: título de 4 linhas mais longo (15/12) — tamanho limitado para não invadir a arte do GX */
 @media (min-width:900px){html body .hero h1{font-size:clamp(46px,4.7vw,92px)}}
+
+/* ═══ Nova ordem da home (15/12): serviços logo após o Hero; "Sobre" compacto depois do portfólio ═══ */
+/* Transição Hero → Serviços: o painel claro sobe sobre o fundo escuro com cantos arredondados. */
+html body .hero+.hx-v7{position:relative;z-index:2;margin-top:-28px;border-radius:28px 28px 0 0;padding-top:clamp(64px,7vw,104px);box-shadow:0 -24px 60px -30px #7809ac55}
+/* Sobre compacto: título à esquerda, apresentação e fatos à direita; sem a mídia (já mostrada no portfólio). */
+html body .hx-about.hx-about-c{padding:clamp(64px,7vw,104px) 0}
+.hx-about-c .hx-about-copy{grid-column:1 / span 6;align-self:start}
+html body .hx-about-c h2{margin:0;max-width:15ch}
+.hx-about-side{grid-column:8 / span 5;align-self:end}
+.hx-about-c .hx-lead{margin:0 0 24px}
+.hx-about-c .hx-facts{margin:0 0 22px;gap:10px}
+.hx-about-c .hx-facts li{font-size:15px}
+.hx-about-c .hx-facts .hx-ico{width:34px;height:34px;padding:8px}
+@media (max-width:1023px){.hx-about-c .hx-about-copy,.hx-about-side{grid-column:1 / -1}.hx-about-side{margin-top:24px}}
+@media (max-width:767px){html body .hero+.hx-v7{margin-top:-20px;border-radius:20px 20px 0 0}}
+html body .hx-about.hx-about-c{padding:clamp(48px,5vw,80px) 0 clamp(64px,7vw,104px)}
+@media (max-width:767px){html body .hero+.hx-v7{padding-top:48px}}

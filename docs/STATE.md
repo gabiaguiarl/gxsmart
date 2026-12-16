@@ -113,3 +113,5 @@ Após cada tarefa, acrescentar somente: ID, status, arquivos modificados, teste 
 - RD13f (16/12): hero de /servicos/criacao-de-chatbot/ trocado para chatbot-hero-v2.webp (enviada pela cliente); chatbot-hero.webp fica local, sem uso. Sem commit.
 - RD13g (16/12): novas páginas /servicos/whatsapp-integrado/ (whatsapi-hero.webp) e /servicos/identidade-visual/ (marca-hero.webp), textos provisórios. Agora os 20 cards da home têm página própria (20 páginas de serviço). Sem commit.
 - Publicado (16/12): RD8–RD13g no GitHub; imagens substituídas (trafego-v2..v4, marketplaces, marca-v2, chatbot-hero) ficam só locais.
+- RD14 (16/12): perguntas frequentes das 20 páginas de serviço reescritas (6–7 por página, respostas diretas "Sim/Não", sem preços/prazos/garantias); padrão por página: contratação individual, investimento e orçamento (faqPadrao em dados.js). Sem commit.
+- Publicado (16/12): RD14 (perguntas frequentes) no GitHub.

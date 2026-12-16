@@ -20,10 +20,11 @@ export const DIFERENCIAIS = [
   ['chat', 'Atendimento direto', 'Fale com a equipe pelo WhatsApp, por e-mail ou pessoalmente em São Paulo.'],
 ];
 
-const faqBase = (nome) => [
-  [`Posso contratar apenas ${nome}?`, 'Fale com a equipe: ela explica as opções e ajuda a entender o que faz mais sentido para sua empresa.'],
-  [`Quanto custa ${nome}?`, 'O valor depende das necessidades de cada empresa. Solicite um orçamento pelo WhatsApp ou pelo formulário de contato.'],
-  ['Como solicitar um orçamento?', 'Clique em "Solicitar orçamento" nesta página ou use o formulário de contato. A equipe da GX Smart retorna para entender o seu projeto.'],
+// Perguntas padrão (todas as páginas): contratação individual, investimento e orçamento.
+const faqBase = (objeto, fatores) => [
+  [`Posso contratar apenas ${objeto}?`, 'Sim! Os serviços da GX Smart podem ser contratados individualmente ou de forma integrada. Você escolhe apenas o que a sua empresa precisa.'],
+  [`Quanto custa ${objeto}?`, `Cada projeto é único. O investimento é definido de acordo com ${fatores}, com um orçamento personalizado para o seu negócio.`],
+  ['Como solicitar um orçamento?', 'Entre em contato pelo WhatsApp ou pelo formulário do site. Nossa equipe entende as suas necessidades e elabora uma proposta personalizada.'],
 ];
 
 export const SERVICOS = [
@@ -35,7 +36,13 @@ export const SERVICOS = [
     oQueE: 'Marketplaces são grandes lojas online onde muitas marcas vendem no mesmo lugar. Estar nelas é chegar a clientes que já estão procurando para comprar.',
     pontos: [['store', 'Grandes vitrines', 'Seus produtos onde milhões de pessoas já compram.'], ['tag', 'Anúncios que vendem', 'Apresentação clara de cada produto.'], ['chart', 'Estratégia', 'Um plano para crescer com consistência.']],
     ajuda: [['map', 'Escolha dos canais', 'Entender em quais marketplaces sua marca tem mais oportunidades.'], ['tag', 'Presença dos produtos', 'Organizar a forma como seus produtos aparecem para o cliente.'], ['loop', 'Operação', 'Apoio no dia a dia de quem vende nesses canais.'], ['chart', 'Evolução', 'Olhar para os resultados e decidir os próximos passos.']],
-    faq: [['Preciso ter uma loja virtual para vender em marketplaces?', 'Não necessariamente. Os marketplaces funcionam como vitrines próprias. A equipe pode avaliar se uma loja virtual também faz sentido para o seu caso.']],
+    faq: [
+      ['Preciso ter uma loja virtual para vender em marketplaces?', 'Não! Você pode vender seus produtos diretamente nos marketplaces, sem precisar ter um site próprio. A loja virtual pode ser um passo seguinte, se fizer sentido para a sua marca.'],
+      ['Em quais marketplaces minha empresa deve vender?', 'Depende do seu tipo de produto e do público que você quer alcançar. Na gestão de marketplaces, indicamos os canais mais adequados ao seu negócio antes de começar.'],
+      ['Vocês cuidam do cadastro e dos anúncios dos produtos?', 'Sim! Organizamos a presença dos seus produtos nos marketplaces, com títulos, descrições e imagens pensados para facilitar a busca e a decisão de compra.'],
+      ['Já vendo em marketplaces. A GX Smart pode melhorar minha operação?', 'Sim! Analisamos seus anúncios e sua operação atual, identificamos pontos de melhoria e ajustamos o que for preciso para fortalecer suas vendas.'],
+    ],
+    faqPadrao: ['a gestão de marketplaces', 'as plataformas escolhidas, o volume de produtos e as necessidades da sua operação'],
     relacionados: ['e-commerce', 'lives-de-vendas', 'gestao-de-trafego'],
   },
   {
@@ -46,7 +53,13 @@ export const SERVICOS = [
     oQueE: 'E-commerce é a sua própria loja na internet. Nela, a marca é sua, a vitrine é sua e o relacionamento com o cliente também.',
     pontos: [['bag', 'Loja própria', 'Um endereço da sua marca para vender online.'], ['spark', 'Experiência', 'Navegação simples do produto ao pedido.'], ['loop', 'Relacionamento', 'Clientes que voltam a comprar com você.']],
     ajuda: [['bag', 'Vitrine organizada', 'Produtos apresentados de forma clara e atraente.'], ['panels', 'Jornada de compra', 'Caminho simples para o cliente encontrar e comprar.'], ['spark', 'Identidade da marca', 'Uma loja com a cara da sua empresa.'], ['chart', 'Crescimento', 'Base para evoluir a loja junto com o negócio.']],
-    faq: [['Vale a pena ter loja virtual além dos marketplaces?', 'Depende do momento da sua empresa. A loja própria fortalece a marca e o relacionamento; a equipe ajuda a avaliar o melhor caminho.']],
+    faq: [
+      ['Qual a diferença entre ter uma loja virtual e vender em marketplaces?', 'Na loja virtual, a marca, a vitrine e o relacionamento com o cliente são seus. Nos marketplaces, você vende em um espaço compartilhado com outras marcas. Os dois canais podem funcionar juntos.'],
+      ['A loja virtual funciona no celular?', 'Sim! Todas as lojas que desenvolvemos são responsivas e oferecem uma boa experiência de compra no celular, no tablet e no computador.'],
+      ['A loja terá o visual da minha marca?', 'Sim! A vitrine é desenvolvida com as cores, o estilo e a identidade da sua marca, para que o cliente reconheça a sua empresa em cada etapa da compra.'],
+      ['Já tenho uma loja virtual. Vocês podem melhorá-la?', 'Sim! Analisamos sua loja atual, identificamos o que pode ser melhorado na vitrine e na jornada de compra e desenvolvemos as soluções.'],
+    ],
+    faqPadrao: ['o desenvolvimento de uma loja virtual', 'as funcionalidades, o número de produtos, o design e as integrações necessárias'],
     relacionados: ['marketplaces', 'design-digital', 'gestao-de-trafego'],
   },
   {
@@ -57,7 +70,12 @@ export const SERVICOS = [
     oQueE: 'Na live de vendas, seus produtos são apresentados em uma transmissão ao vivo. O cliente vê, pergunta e decide na hora.',
     pontos: [['live', 'Ao vivo', 'Produto em destaque, em tempo real.'], ['chat', 'Interação', 'Dúvidas respondidas durante a transmissão.'], ['bag', 'Venda', 'Do interesse à compra em poucos cliques.']],
     ajuda: [['live', 'Transmissões', 'Lives pensadas para mostrar o melhor dos seus produtos.'], ['camera', 'Apresentação', 'Produtos mostrados de perto, com clareza.'], ['chat', 'Proximidade', 'Conversa direta entre sua marca e o público.'], ['loop', 'Continuidade', 'Lives que podem fazer parte da rotina de vendas.']],
-    faq: [['Em quais plataformas as lives acontecem?', 'Isso é definido junto com a equipe, de acordo com os canais em que sua marca vende. Fale com a GX Smart para entender as opções.']],
+    faq: [
+      ['O que é uma live de vendas?', 'É uma transmissão ao vivo em que seus produtos são apresentados em tempo real. O cliente vê os detalhes, tira dúvidas e decide a compra na hora.'],
+      ['Quais produtos funcionam bem em lives?', 'Produtos que ganham com demonstração, como moda, beleza, casa e acessórios, costumam se destacar. Avaliamos o seu catálogo para definir o melhor formato.'],
+      ['Em quais plataformas as lives acontecem?', 'As transmissões são feitas nos canais em que sua marca já vende ou quer vender. Definimos as plataformas no planejamento, de acordo com o seu público.'],
+    ],
+    faqPadrao: ['as lives de vendas', 'a frequência das transmissões, o formato e a estrutura necessária'],
     relacionados: ['marketplaces', 'producao-audiovisual', 'social-media'],
   },
   {
@@ -68,7 +86,12 @@ export const SERVICOS = [
     oQueE: 'Marketing digital é o conjunto de ações para que as pessoas certas conheçam, lembrem e escolham a sua marca na internet.',
     pontos: [['megaphone', 'Comunicação', 'Mensagens claras sobre o que sua marca oferece.'], ['map', 'Estratégia', 'Ações com objetivo e direção.'], ['chart', 'Presença', 'Uma marca mais lembrada no digital.']],
     ajuda: [['map', 'Direção', 'Definir prioridades e caminhos para a comunicação.'], ['megaphone', 'Campanhas', 'Divulgação dos seus produtos e da sua marca.'], ['grid', 'Integração', 'Ações conectadas aos outros canais da empresa.'], ['chart', 'Análise', 'Acompanhar o que funciona e ajustar o rumo.']],
-    faq: [['Marketing digital é o mesmo que anúncios pagos?', 'Não. Anúncios são uma parte; o marketing digital envolve também estratégia, conteúdo e presença da marca. Veja também Gestão de Tráfego.']],
+    faq: [
+      ['Marketing digital é o mesmo que anúncios pagos?', 'Não! Os anúncios são uma parte do marketing digital, que envolve também estratégia, conteúdo, redes sociais e posicionamento da marca. Veja também Gestão de Tráfego.'],
+      ['Minha empresa é pequena. Marketing digital faz sentido?', 'Sim! O marketing digital é planejado conforme o tamanho e os objetivos de cada empresa, para que o investimento seja direcionado ao que realmente importa para o seu negócio.'],
+      ['Como acompanho os resultados das ações?', 'Você recebe a leitura das ações realizadas e participa das decisões sobre os próximos passos. Assim, sabe exatamente para onde a estratégia está indo.'],
+    ],
+    faqPadrao: ['o marketing digital', 'os canais, as ações planejadas e os objetivos da sua empresa'],
     relacionados: ['gestao-de-trafego', 'social-media', 'design-digital'],
   },
   {
@@ -79,7 +102,13 @@ export const SERVICOS = [
     oQueE: 'O site é o endereço oficial da sua empresa na internet: onde as pessoas conhecem seu trabalho e encontram como falar com você.',
     pontos: [['globe', 'Endereço próprio', 'Sua empresa encontrada na internet.'], ['spark', 'Visual profissional', 'Design alinhado à sua marca.'], ['chat', 'Contato fácil', 'Caminhos claros para falar com você.']],
     ajuda: [['spark', 'Design sob medida', 'Um site que traduz a identidade da sua marca.'], ['panels', 'Navegação clara', 'Informações organizadas para quem visita.'], ['globe', 'Todas as telas', 'Pensado para computador, tablet e celular.'], ['chat', 'Conversão em contato', 'Botões e chamadas que levam ao atendimento.']],
-    faq: [['O site funciona no celular?', 'Os projetos da GX Smart são pensados para diferentes telas. Converse com a equipe sobre as necessidades do seu site.']],
+    faq: [
+      ['O site funciona no celular?', 'Sim! Todos os nossos sites são desenvolvidos com design responsivo, proporcionando uma excelente experiência em celulares, tablets e computadores.'],
+      ['O site é feito com um modelo pronto?', 'Não! Cada site é desenvolvido sob medida, com o visual da sua marca e a estrutura pensada para os seus clientes encontrarem o que precisam.'],
+      ['O site ajuda a gerar contatos?', 'Sim! Os sites são planejados com botões de WhatsApp, formulários e chamadas claras, para transformar visitantes em pedidos de contato e orçamento.'],
+      ['Já tenho um site. A GX Smart pode melhorá-lo?', 'Sim! Analisamos seu site atual, identificamos oportunidades de melhoria e desenvolvemos as soluções, seja um ajuste ou um novo projeto.'],
+    ],
+    faqPadrao: ['o desenvolvimento de um site', 'as funcionalidades, o design e as necessidades do seu negócio'],
     relacionados: ['landing-pages', 'design-digital', 'e-commerce'],
   },
   {
@@ -90,7 +119,13 @@ export const SERVICOS = [
     oQueE: 'Social media é cuidar da presença da sua marca nas redes sociais: o que publicar, como falar e como se relacionar com o público.',
     pontos: [['share', 'Presença', 'Sua marca ativa onde o público está.'], ['spark', 'Conteúdo', 'Publicações com a identidade da marca.'], ['chat', 'Relacionamento', 'Proximidade com a sua comunidade.']],
     ajuda: [['map', 'Planejamento', 'Organizar o que e quando publicar.'], ['spark', 'Criação', 'Conteúdo visual e textos alinhados à marca.'], ['chat', 'Comunidade', 'Uma marca mais próxima das pessoas.'], ['chart', 'Leitura dos resultados', 'Entender o que o público mais gosta.']],
-    faq: [['Quais redes sociais vocês atendem?', 'Isso é definido com a equipe, conforme o público e os objetivos da sua marca.']],
+    faq: [
+      ['Quais redes sociais vocês atendem?', 'Trabalhamos nas redes em que o seu público está, como Instagram, Facebook e TikTok. Os canais são definidos no planejamento, de acordo com os objetivos da sua marca.'],
+      ['Vocês criam as artes e os textos das publicações?', 'Sim! Cuidamos do planejamento, da criação das artes e das legendas, mantendo a identidade visual e o tom de voz da sua marca.'],
+      ['Eu aprovo o conteúdo antes de ser publicado?', 'Sim! O conteúdo é apresentado para a sua aprovação antes de ir ao ar, para que tudo esteja alinhado com a sua marca.'],
+      ['Já tenho redes sociais ativas. Vocês podem melhorá-las?', 'Sim! Analisamos seus perfis atuais, identificamos o que pode evoluir e estruturamos um planejamento para fortalecer a presença da sua marca.'],
+    ],
+    faqPadrao: ['a gestão de social media', 'as redes sociais atendidas, a quantidade de publicações e os objetivos da sua marca'],
     relacionados: ['producao-audiovisual', 'design-digital', 'marketing-digital'],
   },
   {
@@ -101,7 +136,12 @@ export const SERVICOS = [
     oQueE: 'Produção audiovisual é transformar sua marca e seus produtos em vídeos e imagens que chamam atenção e explicam com clareza.',
     pontos: [['camera', 'Vídeos', 'Produtos e marca em movimento.'], ['spark', 'Visual', 'Imagens com qualidade e identidade.'], ['share', 'Para vários canais', 'Conteúdo para redes, site e lojas.']],
     ajuda: [['camera', 'Apresentação de produtos', 'Mostrar detalhes e usos de forma clara.'], ['spark', 'História da marca', 'Vídeos que aproximam as pessoas da sua empresa.'], ['panels', 'Edição', 'Conteúdo finalizado para cada formato.'], ['share', 'Uso no digital', 'Material pronto para redes sociais, site e marketplaces.']],
-    faq: [['Os vídeos podem ser usados nas redes sociais e nas lojas online?', 'Os formatos são combinados com a equipe conforme os canais em que você pretende usar o conteúdo.']],
+    faq: [
+      ['Os vídeos podem ser usados nas redes sociais e nas lojas online?', 'Sim! Os vídeos são produzidos nos formatos adequados para cada canal, como redes sociais, sites, lojas virtuais e marketplaces.'],
+      ['Que tipos de vídeo vocês produzem?', 'Produzimos vídeos de apresentação de produtos, conteúdos para redes sociais e vídeos que contam a história da sua marca, sempre pensados para o digital.'],
+      ['A edição está incluída?', 'Sim! A produção audiovisual inclui a edição, com cortes, ritmo e acabamento adequados ao canal em que o vídeo será publicado.'],
+    ],
+    faqPadrao: ['a produção audiovisual', 'o tipo de vídeo, a quantidade de peças e a estrutura de produção'],
     relacionados: ['social-media', 'lives-de-vendas', 'design-digital'],
   },
   {
@@ -112,7 +152,12 @@ export const SERVICOS = [
     oQueE: 'Design digital é a parte visual da sua marca na internet: artes, layouts e interfaces que comunicam quem você é.',
     pontos: [['palette', 'Identidade', 'Cores, formas e estilo consistentes.'], ['panels', 'Layouts', 'Peças organizadas e fáceis de entender.'], ['spark', 'Personalidade', 'Uma marca que se destaca.']],
     ajuda: [['palette', 'Artes para o digital', 'Peças visuais para seus canais.'], ['panels', 'Interfaces', 'Telas pensadas para quem usa.'], ['grid', 'Consistência', 'A mesma identidade em todos os pontos de contato.'], ['spark', 'Destaque', 'Visual que valoriza produtos e mensagens.']],
-    faq: [['Vocês criam a identidade visual da marca?', 'Converse com a equipe sobre o seu momento: ela orienta o que faz sentido para a sua marca.']],
+    faq: [
+      ['O que é feito no design digital?', 'Criamos artes para redes sociais, layouts para sites, banners e materiais digitais que comunicam a sua marca com clareza e consistência.'],
+      ['Vocês criam a identidade visual da marca?', 'Sim! A criação de logo, cores e tipografia faz parte do serviço de Identidade Visual, que pode ser contratado junto com o design digital.'],
+      ['As artes seguem a identidade da minha marca?', 'Sim! Todas as peças respeitam as cores, a tipografia e o estilo da sua marca, para que ela seja reconhecida em todos os canais.'],
+    ],
+    faqPadrao: ['o design digital', 'a quantidade de peças, os formatos e a complexidade do projeto'],
     relacionados: ['desenvolvimento-de-sites', 'social-media', 'landing-pages'],
   },
   {
@@ -123,7 +168,13 @@ export const SERVICOS = [
     oQueE: 'Gestão de tráfego é cuidar dos anúncios pagos da sua empresa para que eles apareçam para as pessoas certas.',
     pontos: [['chart', 'Anúncios', 'Sua marca aparecendo para quem procura.'], ['map', 'Direcionamento', 'Campanhas para o público certo.'], ['loop', 'Ajustes', 'Acompanhamento e melhorias contínuas.']],
     ajuda: [['map', 'Planejamento de campanhas', 'Definir objetivos, público e mensagens.'], ['megaphone', 'Anúncios', 'Campanhas para divulgar produtos e serviços.'], ['loop', 'Otimização', 'Ajustes a partir do que os dados mostram.'], ['chart', 'Clareza', 'Entender para onde o investimento está indo.']],
-    faq: [['O investimento em anúncios está incluso?', 'Isso é tratado com a equipe na proposta. Fale com a GX Smart para entender como funciona no seu caso.']],
+    faq: [
+      ['O que é gestão de tráfego pago?', 'É o planejamento, a criação e a otimização de anúncios pagos em plataformas como Google e Meta (Facebook e Instagram), para que sua empresa apareça para as pessoas certas.'],
+      ['O valor investido nos anúncios é o mesmo da gestão?', 'Não! A verba dos anúncios é o valor aplicado nas plataformas, e a gestão é o trabalho de planejar, criar e otimizar as campanhas. Os dois valores são definidos na proposta.'],
+      ['Como acompanho o andamento das campanhas?', 'Você acompanha os resultados e participa das decisões sobre os próximos passos, com clareza sobre para onde o investimento está indo.'],
+      ['Já faço anúncios. A GX Smart pode melhorar minhas campanhas?', 'Sim! Analisamos suas campanhas atuais, identificamos oportunidades de otimização e ajustamos públicos, anúncios e investimento.'],
+    ],
+    faqPadrao: ['a gestão de tráfego', 'as plataformas de anúncio, o número de campanhas e os objetivos do seu negócio'],
     relacionados: ['marketing-digital', 'landing-pages', 'marketplaces'],
     // Página piloto experiencial: demonstração conceitual (sem métricas reais nem resultados prometidos).
     demo: {
@@ -148,7 +199,12 @@ export const SERVICOS = [
     oQueE: 'Landing page é uma página criada para uma ação específica, como pedir um orçamento ou conhecer uma oferta.',
     pontos: [['panels', 'Foco', 'Uma página para um único objetivo.'], ['chat', 'Contato', 'Visitantes que viram conversas.'], ['spark', 'Clareza', 'Mensagem direta, sem distrações.']],
     ajuda: [['map', 'Objetivo definido', 'Cada página pensada para uma ação.'], ['panels', 'Estrutura', 'Informações na ordem certa para decidir.'], ['spark', 'Design', 'Visual alinhado à campanha e à marca.'], ['chat', 'Chamada para ação', 'Botões claros para o próximo passo.']],
-    faq: [['Qual a diferença entre landing page e site?', 'O site apresenta a empresa como um todo; a landing page tem um único objetivo, como uma campanha ou um pedido de orçamento.']],
+    faq: [
+      ['Qual a diferença entre landing page e site?', 'O site apresenta a empresa como um todo. A landing page tem um único objetivo, como divulgar uma campanha, apresentar uma oferta ou gerar pedidos de orçamento.'],
+      ['Posso usar a landing page em anúncios?', 'Sim! A landing page é ideal para receber o tráfego de anúncios no Google e nas redes sociais, porque leva o visitante direto para a ação desejada.'],
+      ['A landing page funciona no celular?', 'Sim! Todas as landing pages são responsivas e pensadas para converter em celulares, tablets e computadores.'],
+    ],
+    faqPadrao: ['a criação de uma landing page', 'a estrutura da página, os recursos necessários e o objetivo da campanha'],
     relacionados: ['gestao-de-trafego', 'desenvolvimento-de-sites', 'design-digital'],
   },
   {
@@ -159,7 +215,13 @@ export const SERVICOS = [
     oQueE: 'Um sistema sob medida é uma ferramenta digital criada para a rotina da sua empresa: reúne informações, organiza tarefas e facilita o acompanhamento do negócio.',
     pontos: [['panels', 'Painel de gestão', 'Informações importantes em um só lugar.'], ['grid', 'Processos organizados', 'Cadastros e tarefas no mesmo sistema.'], ['globe', 'Acesso em qualquer tela', 'No computador e no celular.']],
     ajuda: [['panels', 'Painéis e relatórios', 'Indicadores do negócio visíveis de forma simples.'], ['grid', 'Cadastros e pedidos', 'Clientes, produtos e pedidos organizados.'], ['users', 'Equipe conectada', 'Tarefas e acessos para quem trabalha com você.'], ['loop', 'Integrações', 'Conexão com site, loja virtual e WhatsApp.']],
-    faq: [['O sistema funciona no celular?', 'Os projetos são pensados para diferentes telas. Converse com a equipe sobre como sua equipe vai usar o sistema.']],
+    faq: [
+      ['O sistema é desenvolvido sob medida?', 'Sim! Cada sistema é criado a partir da rotina da sua empresa, com as telas, os cadastros e os relatórios de que a sua equipe realmente precisa.'],
+      ['O sistema funciona no celular?', 'Sim! Os sistemas são desenvolvidos para funcionar no navegador do computador, do tablet e do celular, para que sua equipe acesse de onde estiver.'],
+      ['O sistema pode se integrar a outras ferramentas?', 'Sim! É possível integrar o sistema a ferramentas que sua empresa já usa, como site, loja virtual e WhatsApp, conforme as necessidades do projeto.'],
+      ['Já tenho um sistema. Vocês podem melhorá-lo?', 'Sim! Analisamos a ferramenta atual, identificamos melhorias e avaliamos se o melhor caminho é evoluir o sistema existente ou desenvolver um novo.'],
+    ],
+    faqPadrao: ['o desenvolvimento de um sistema', 'as funcionalidades, as integrações e a complexidade do projeto'],
     relacionados: ['desenvolvimento-de-sites', 'e-commerce', 'landing-pages'],
   },
   {
@@ -170,7 +232,13 @@ export const SERVICOS = [
     oQueE: 'Google Ads é a plataforma de anúncios do Google: sua empresa pode aparecer em destaque quando alguém pesquisa pelo que você vende.',
     pontos: [['megaphone', 'Anúncios na pesquisa', 'Sua marca nos resultados do Google.'], ['tag', 'Produtos em destaque', 'Seus itens com foto e preço.'], ['chart', 'Acompanhamento', 'Campanhas revisadas com a equipe.']],
     ajuda: [['map', 'Planejamento', 'Palavras e públicos definidos para o seu negócio.'], ['megaphone', 'Criação dos anúncios', 'Textos e chamadas claros para quem pesquisa.'], ['tag', 'Campanhas de produtos', 'Itens da sua loja exibidos com imagem e preço.'], ['loop', 'Ajustes contínuos', 'Campanhas acompanhadas e ajustadas ao longo do tempo.']],
-    faq: [['Qual a diferença entre Google Ads e Gestão de tráfego?', 'Google Ads trata apenas dos anúncios no Google. Gestão de tráfego pode incluir outras plataformas, como Meta (Facebook e Instagram).']],
+    faq: [
+      ['Qual a diferença entre Google Ads e Gestão de tráfego?', 'O Google Ads trata apenas dos anúncios no Google. A Gestão de tráfego pode incluir outras plataformas, como Meta (Facebook e Instagram).'],
+      ['O valor dos anúncios está incluído na gestão?', 'Não! A verba dos anúncios é paga diretamente ao Google, e a gestão é o trabalho de planejar, criar e otimizar as campanhas. Os dois valores são definidos na proposta.'],
+      ['Minha empresa aparece no Google assim que a campanha começa?', 'Sim! Com a campanha aprovada e ativa, seus anúncios passam a aparecer nas pesquisas relacionadas ao que você vende, de acordo com as configurações definidas.'],
+      ['Já tenho campanhas no Google Ads. Vocês podem otimizá-las?', 'Sim! Analisamos suas campanhas atuais, identificamos oportunidades de melhoria e ajustamos palavras-chave, anúncios e investimento.'],
+    ],
+    faqPadrao: ['a gestão de Google Ads', 'os tipos de campanha, o número de anúncios e os objetivos do seu negócio'],
     relacionados: ['gestao-de-trafego', 'landing-pages', 'e-commerce'],
   },
   {
@@ -181,7 +249,13 @@ export const SERVICOS = [
     oQueE: 'SEO é o trabalho de preparar o site para os mecanismos de busca: conteúdo, estrutura e detalhes técnicos que ajudam o Google a entender e mostrar sua empresa.',
     pontos: [['globe', 'Resultados orgânicos', 'Presença no Google sem pagar por clique.'], ['panels', 'Site organizado', 'Estrutura que o Google entende.'], ['chart', 'Acompanhamento', 'Evolução observada com a equipe.']],
     ajuda: [['map', 'Análise do site', 'Pontos de melhoria identificados com clareza.'], ['panels', 'Estrutura e técnica', 'Páginas rápidas, organizadas e bem descritas.'], ['spark', 'Conteúdo', 'Textos pensados para o que o seu público pesquisa.'], ['loop', 'Ajustes contínuos', 'Melhorias feitas ao longo do tempo.']],
-    faq: [['Qual a diferença entre SEO e Google Ads?', 'No Google Ads você paga para aparecer em destaque. O SEO trabalha o próprio site para melhorar sua presença nos resultados orgânicos, que não são pagos.']],
+    faq: [
+      ['Qual a diferença entre SEO e Google Ads?', 'No Google Ads você paga para aparecer em destaque. O SEO trabalha o próprio site para melhorar sua presença nos resultados orgânicos, que não são pagos.'],
+      ['SEO garante a primeira posição no Google?', 'Não! Nenhum trabalho sério de SEO pode garantir posições, porque o Google define o ranqueamento. O SEO melhora o site para que ele tenha mais condições de aparecer nas buscas.'],
+      ['Preciso ter um site para fazer SEO?', 'Sim! O SEO é aplicado ao site da sua empresa. Se você ainda não tem um, podemos desenvolver um site já preparado para os mecanismos de busca.'],
+      ['Meu site já existe. Vocês podem otimizá-lo?', 'Sim! Fazemos uma análise do site atual, corrigimos a estrutura e os detalhes técnicos e trabalhamos o conteúdo com as palavras-chave do seu negócio.'],
+    ],
+    faqPadrao: ['o serviço de SEO', 'o tamanho do site, a situação atual e os objetivos de busca da sua empresa'],
     relacionados: ['google-ads', 'desenvolvimento-de-sites', 'marketing-digital'],
   },
   {
@@ -192,7 +266,13 @@ export const SERVICOS = [
     oQueE: 'O Google Meu Negócio, hoje chamado Perfil da Empresa no Google, é a ficha da sua empresa que aparece na busca e no Maps, com endereço, horários, fotos e contato.',
     pontos: [['map', 'No mapa', 'Sua empresa encontrada no Google Maps.'], ['chat', 'Contato direto', 'Ligar, ver rotas e acessar o site.'], ['camera', 'Fotos e informações', 'Perfil completo e atualizado.']],
     ajuda: [['store', 'Configuração do perfil', 'Dados da empresa organizados do jeito certo.'], ['camera', 'Fotos e descrição', 'Imagens e textos que apresentam o seu negócio.'], ['map', 'Endereço e horários', 'Informações corretas para quem vai até você.'], ['loop', 'Atualizações', 'Perfil mantido em dia ao longo do tempo.']],
-    faq: [['Preciso ter loja física?', 'Não necessariamente. Empresas que atendem em uma região também podem ter perfil. Converse com a equipe sobre o seu caso.']],
+    faq: [
+      ['Preciso ter loja física para ter um perfil no Google?', 'Não! Empresas que atendem clientes em uma região também podem ter um Perfil da Empresa no Google, mesmo sem endereço aberto ao público.'],
+      ['Google Meu Negócio e Perfil da Empresa no Google são a mesma coisa?', 'Sim! Perfil da Empresa no Google é o nome atual do Google Meu Negócio. É a ficha que aparece na busca e no Google Maps.'],
+      ['Vocês configuram o perfil do zero?', 'Sim! Configuramos o perfil com endereço, horários, fotos, descrição e contato, para que sua empresa seja encontrada com informações completas.'],
+      ['Já tenho um perfil. Vocês podem melhorá-lo?', 'Sim! Revisamos as informações, as fotos e a descrição do seu perfil atual e mantemos tudo atualizado.'],
+    ],
+    faqPadrao: ['a gestão do Google Meu Negócio', 'a situação atual do perfil e as atualizações necessárias'],
     relacionados: ['seo', 'google-ads', 'desenvolvimento-de-sites'],
   },
   {
@@ -203,7 +283,13 @@ export const SERVICOS = [
     oQueE: 'UX é a experiência de quem usa: o caminho que a pessoa percorre para chegar ao que precisa. UI é a interface: as telas, botões e elementos visuais desse caminho.',
     pontos: [['map', 'Fluxos claros', 'Cada tela leva ao próximo passo.'], ['panels', 'Interfaces', 'Telas organizadas e consistentes.'], ['users', 'Foco em quem usa', 'Decisões pensadas para as pessoas.']],
     ajuda: [['map', 'Fluxos e jornadas', 'O caminho de quem usa desenhado do início ao fim.'], ['grid', 'Wireframes', 'A estrutura das telas antes do visual final.'], ['palette', 'Interface visual', 'Telas alinhadas à identidade da sua marca.'], ['panels', 'Design system', 'Componentes reutilizáveis para manter tudo consistente.']],
-    faq: [['UI/UX serve só para aplicativos?', 'Não. Sites, lojas virtuais e sistemas também se beneficiam de telas bem planejadas. Converse com a equipe sobre o seu projeto.']],
+    faq: [
+      ['UI/UX serve só para aplicativos?', 'Não! Sites, lojas virtuais, sistemas e aplicativos se beneficiam de telas bem planejadas, que facilitam o uso e a tomada de decisão.'],
+      ['Qual a diferença entre UI e UX?', 'UX é a experiência de quem usa, o caminho que a pessoa percorre. UI é a interface, com as telas, botões e elementos visuais desse caminho.'],
+      ['O que recebo ao final do projeto?', 'Você recebe os fluxos, os wireframes e as telas finais da interface, prontos para o desenvolvimento, além dos componentes do design system quando previstos.'],
+      ['Já tenho um site ou sistema. Vocês podem melhorar a experiência?', 'Sim! Analisamos as telas atuais, identificamos pontos de dificuldade e redesenhamos a interface para deixá-la mais clara e fácil de usar.'],
+    ],
+    faqPadrao: ['o UI/UX design', 'o número de telas, a complexidade dos fluxos e as entregas do projeto'],
     relacionados: ['design-digital', 'sistemas-e-aplicacoes', 'desenvolvimento-de-sites'],
   },
   {
@@ -214,7 +300,12 @@ export const SERVICOS = [
     oQueE: 'O cartão virtual é uma página simples, feita para o celular, que reúne seus contatos e links: quem recebe fala com você em um toque.',
     pontos: [['chat', 'WhatsApp em um toque', 'Contato direto com quem recebe.'], ['share', 'Fácil de compartilhar', 'Por link ou QR Code.'], ['spark', 'Com a sua identidade', 'Cores e visual da sua marca.']],
     ajuda: [['users', 'Cartão pessoal', 'Para profissionais que querem ser lembrados.'], ['store', 'Cartão da empresa', 'Serviços, site e localização reunidos.'], ['globe', 'Links importantes', 'WhatsApp, Instagram, portfólio e site.'], ['share', 'QR Code', 'Para imprimir e levar a qualquer lugar.']],
-    faq: [['Preciso instalar algum aplicativo?', 'Não. O cartão abre no navegador do celular de quem recebe, sem instalar nada.']],
+    faq: [
+      ['Preciso instalar algum aplicativo?', 'Não! O cartão abre no navegador do celular de quem recebe, sem instalar nada.'],
+      ['Como compartilho meu cartão virtual?', 'Por link, em uma mensagem de WhatsApp, nas redes sociais ou por QR Code, que pode ser impresso em materiais da sua empresa.'],
+      ['Posso ter cartões para toda a minha equipe?', 'Sim! Criamos cartões individuais para cada profissional e também o cartão da empresa, mantendo o mesmo padrão visual.'],
+    ],
+    faqPadrao: ['o cartão virtual', 'o modelo do cartão, a quantidade de cartões e os recursos desejados'],
     relacionados: ['desenvolvimento-de-sites', 'design-digital', 'social-media'],
   },
   {
@@ -225,7 +316,13 @@ export const SERVICOS = [
     oQueE: 'O chatbot é um assistente virtual que conversa com seus clientes de forma automática: responde perguntas comuns, mostra opções e direciona cada pessoa para o próximo passo.',
     pontos: [['chat', 'Online 24h', 'Respostas a qualquer hora do dia.'], ['grid', 'Menu de opções', 'Serviços, orçamento e atendimento.'], ['users', 'Atendente quando precisa', 'Conversa passada para a equipe.']],
     ajuda: [['chat', 'Boas-vindas', 'Primeira resposta imediata para quem entra em contato.'], ['grid', 'Perguntas frequentes', 'Dúvidas comuns respondidas sem espera.'], ['map', 'Fluxos de conversa', 'Caminhos pensados para cada tipo de pedido.'], ['users', 'Encaminhamento', 'Quando necessário, a conversa segue com sua equipe.']],
-    faq: [['O chatbot substitui o atendimento humano?', 'Não. Ele cuida das primeiras respostas e das dúvidas comuns, e encaminha para a sua equipe quando a conversa precisa de uma pessoa.']],
+    faq: [
+      ['O chatbot substitui o atendimento humano?', 'Não! Ele cuida das primeiras respostas e das dúvidas comuns, e encaminha para a sua equipe quando a conversa precisa de uma pessoa.'],
+      ['O chatbot funciona 24 horas por dia?', 'Sim! O assistente virtual responde a qualquer hora, inclusive fora do horário comercial, para que nenhum cliente fique sem retorno.'],
+      ['Em quais canais o chatbot pode funcionar?', 'O chatbot pode atender no site e no WhatsApp da sua empresa. Os canais são definidos de acordo com o seu atendimento.'],
+      ['As respostas do chatbot são personalizadas?', 'Sim! Os fluxos de conversa são criados com as informações, os serviços e o tom de voz da sua empresa.'],
+    ],
+    faqPadrao: ['a criação de um chatbot', 'os fluxos de conversa, as integrações e os canais de atendimento'],
     relacionados: ['sistemas-e-aplicacoes', 'desenvolvimento-de-sites', 'landing-pages'],
   },
   {
@@ -236,7 +333,12 @@ export const SERVICOS = [
     oQueE: 'O catálogo no WhatsApp é uma vitrine online simples: o cliente navega pelos produtos, escolhe o que quer e o pedido chega pronto no seu WhatsApp.',
     pontos: [['bag', 'Produtos organizados', 'Fotos, preços e categorias.'], ['store', 'Carrinho simples', 'O cliente escolhe sem complicação.'], ['chat', 'Pedido no WhatsApp', 'Tudo chega pronto para você atender.']],
     ajuda: [['grid', 'Categorias', 'Produtos separados para facilitar a busca.'], ['camera', 'Fotos e descrições', 'Cada item apresentado com clareza.'], ['bag', 'Carrinho de compras', 'Quantidades e total calculados na hora.'], ['chat', 'Envio pelo WhatsApp', 'O pedido completo chega na sua conversa.']],
-    faq: [['Qual a diferença para uma loja virtual?', 'No catálogo, o pedido é enviado pelo WhatsApp e a venda é concluída na conversa. A loja virtual tem pagamento e finalização da compra no próprio site. Veja também E-commerce.']],
+    faq: [
+      ['Qual a diferença entre catálogo no WhatsApp e loja virtual?', 'No catálogo, o pedido é enviado pelo WhatsApp e a venda é concluída na conversa. A loja virtual tem pagamento e finalização da compra no próprio site.'],
+      ['O cliente precisa instalar algum aplicativo?', 'Não! O catálogo abre no navegador do celular ou do computador, e o pedido é enviado pelo WhatsApp que o cliente já usa.'],
+      ['Consigo atualizar produtos e preços?', 'Sim! O catálogo é organizado por categorias, com fotos, descrições e preços que podem ser atualizados conforme sua empresa precisar.'],
+    ],
+    faqPadrao: ['o catálogo no WhatsApp', 'o número de produtos, as categorias e os recursos do catálogo'],
     relacionados: ['e-commerce', 'criacao-de-chatbot', 'social-media'],
   },
   {
@@ -247,7 +349,12 @@ export const SERVICOS = [
     oQueE: 'A integração liga o WhatsApp da sua empresa aos seus sistemas: quando algo acontece, como um pedido confirmado, o cliente recebe a mensagem automaticamente.',
     pontos: [['chat', 'Mensagens automáticas', 'Avisos enviados na hora certa.'], ['loop', 'Sistema conectado', 'Site, loja e WhatsApp juntos.'], ['bag', 'Pedidos acompanhados', 'O cliente sabe cada etapa.']],
     ajuda: [['chat', 'Confirmações', 'Pedidos, agendamentos e cadastros confirmados no WhatsApp.'], ['bag', 'Status do pedido', 'Avisos de separação, envio e entrega.'], ['loop', 'Integração com sistemas', 'Conexão com site, loja virtual ou sistema próprio.'], ['users', 'Atendimento organizado', 'Mensagens chegando para a equipe certa.']],
-    faq: [['É o mesmo que um chatbot?', 'Não exatamente. O chatbot conversa com o cliente; a integração conecta o WhatsApp aos seus sistemas para enviar avisos automáticos. Os dois podem funcionar juntos.']],
+    faq: [
+      ['A integração é o mesmo que um chatbot?', 'Não! O chatbot conversa com o cliente. A integração conecta o WhatsApp aos seus sistemas para enviar avisos automáticos. Os dois podem funcionar juntos.'],
+      ['Que tipo de mensagem pode ser enviada automaticamente?', 'Confirmações de pedido, avisos de agendamento, atualizações de status e outras mensagens disparadas pelos seus sistemas, sempre de acordo com as regras do WhatsApp.'],
+      ['O WhatsApp pode ser integrado ao sistema que já uso?', 'Sim, na maioria dos casos. Avaliamos o seu site, loja ou sistema atual para definir a melhor forma de fazer a integração.'],
+    ],
+    faqPadrao: ['a integração com WhatsApp', 'os sistemas envolvidos, os tipos de mensagem e a complexidade da integração'],
     relacionados: ['criacao-de-chatbot', 'sistemas-e-aplicacoes', 'catalogos-no-whatsapp'],
   },
   {
@@ -258,7 +365,12 @@ export const SERVICOS = [
     oQueE: 'Identidade visual é o conjunto de elementos que representam a sua marca: logo, cores, tipografia e o jeito de aplicar tudo isso no site, nas redes e no material impresso.',
     pontos: [['palette', 'Logo e cores', 'A base visual da sua marca.'], ['spark', 'Personalidade', 'Visual que traduz quem você é.'], ['grid', 'Aplicações', 'Marca consistente em todo lugar.']],
     ajuda: [['spark', 'Criação de logo', 'Um símbolo pensado para a sua marca.'], ['palette', 'Cores e tipografia', 'Paleta e fontes que conversam entre si.'], ['grid', 'Aplicações', 'Cartões, redes sociais, site e materiais.'], ['panels', 'Guia da marca', 'Orientações para usar a identidade do jeito certo.']],
-    faq: [['Vocês redesenham uma marca que já existe?', 'Converse com a equipe: é possível partir da marca atual ou criar uma nova, conforme o momento da sua empresa.']],
+    faq: [
+      ['O que está incluído na identidade visual?', 'Criação do logo, definição da paleta de cores e da tipografia, aplicações da marca e um guia com orientações de uso.'],
+      ['Vocês redesenham uma marca que já existe?', 'Sim! Podemos partir da sua marca atual e modernizá-la, mantendo o que ela já construiu, ou criar uma identidade nova, conforme o momento da sua empresa.'],
+      ['Recebo os arquivos da marca?', 'Sim! Você recebe os arquivos do logo e das aplicações nos formatos para uso digital e impresso.'],
+    ],
+    faqPadrao: ['a criação da identidade visual', 'as entregas, o número de aplicações e a complexidade do projeto'],
     relacionados: ['design-digital', 'social-media', 'desenvolvimento-de-sites'],
   },
-].map((s) => ({ ...s, faq: [...s.faq, ...faqBase(s.nome)] }));
+].map((s) => ({ ...s, faq: [...s.faq, ...faqBase(...s.faqPadrao)] }));

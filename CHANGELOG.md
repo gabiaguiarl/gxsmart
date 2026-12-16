@@ -2,6 +2,14 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 16/12/2026 — Perguntas frequentes revisadas nas páginas de serviço
+
+- As 20 páginas de serviço ganharam perguntas frequentes novas, com linguagem direta e comercial. Só o texto mudou; o layout é o mesmo.
+- Cada página tem de 6 a 7 perguntas: a maioria específica do serviço, mais três padrão (contratar só o serviço, investimento e como pedir orçamento).
+- As respostas começam com "Sim" ou "Não" quando cabe e não citam preços, prazos, garantias ou resultados.
+- Removidas as respostas que apenas mandavam conversar com a equipe.
+- Testes: 13/13.
+
 ## 16/12/2026 — Página Sobre, novos serviços e páginas para todos os cards
 
 - Nova página `/sobre/`:

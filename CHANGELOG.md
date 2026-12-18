@@ -2,6 +2,12 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 18/12/2026 — Menu do celular redesenhado
+
+- Menu aberto com links maiores, divisórias e setinha roxa; a página atual aparece em lilás.
+- "Vamos conversar" virou botão roxo cheio, com texto e seta centralizados.
+- Painel com cantos arredondados embaixo e sombra suave.
+
 ## 18/12/2026 — Correção em "Ideias que transformam"
 
 - Sem animação (aparelho com "reduzir movimento" ou economia de bateria), a seção mostra só "Ideias que transformam.", sem empilhar as duas frases.

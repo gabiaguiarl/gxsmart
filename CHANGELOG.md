@@ -2,6 +2,11 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 18/12/2026 — Correção em "Ideias que transformam"
+
+- Sem animação (aparelho com "reduzir movimento" ou economia de bateria), a seção mostra só "Ideias que transformam.", sem empilhar as duas frases.
+- Com animação, a troca de "Ideias em movimento." para "Ideias que transformam." segue igual.
+
 ## 18/12/2026 — WhatsApp flutuante, animações no celular, cookies compacto e menu de barrinhas
 
 - Botão flutuante do WhatsApp no canto inferior direito (computador e celular), em todas as páginas exceto o cartão virtual.

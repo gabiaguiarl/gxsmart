@@ -1021,3 +1021,6 @@ html body .menu-toggle:hover,html body .menu-toggle:focus-visible{background:#78
 .menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(2){opacity:0;transform:scaleX(.2)}
 .menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(3){top:7px;transform:rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){.mt-bars i{transition:none}}
+/* "Ideias": sem animação (reduzir movimento/economia de bateria) mostra só a frase final, sem empilhar as duas (18/12) */
+html body .manifesto:not(.has-pin) .story-copy{display:none}
+html body .manifesto:not(.has-pin) .story-next{position:relative;opacity:1;display:block}

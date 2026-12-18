@@ -126,3 +126,5 @@ Após cada tarefa, acrescentar somente: ID, status, arquivos modificados, teste 
 - RD19 (18/12): "Ideias" sem animação (reduzir movimento/economia de bateria) mostra só "Ideias que transformam." em vez das duas frases empilhadas (layout-refined.css). Com animação, a troca segue igual. Sem commit.
 - Deploy (18/12): commit 120dbc3 (correção "Ideias") publicado em https://novo.gxsmart.com.br.
 - RD20 (18/12): menu mobile aberto redesenhado (links grandes com setinha e divisórias; "Vamos conversar" como botão roxo cheio centralizado). Só CSS em layout-refined.css. Sem commit.
+- Deploy (18/12): commit 37ff2a6 (menu do celular) publicado em https://novo.gxsmart.com.br.
+- RD21 (18/12): segurança no dist/.htaccess — só GET/HEAD/OPTIONS (POST bloqueado), endereços WordPress/PHP respondem 410, arquivos ocultos/backup/config bloqueados, filtro de injeção na URL, cabeçalhos (HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP). Novo dist/.well-known/security.txt. Testado com servidor local com os mesmos cabeçalhos: home (3D), Sobre, SEO, cartão e política sem bloqueios no console. Sem commit.

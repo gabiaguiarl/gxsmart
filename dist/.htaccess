@@ -1,23 +1,66 @@
 # GX Smart — novo.gxsmart.com.br (Hostinger / LiteSpeed)
+# Site 100% estático: não há banco de dados, login, PHP nem área de comentários.
 Options -Indexes
 DirectoryIndex index.html
+ServerSignature Off
+
+RewriteEngine On
 
 # Sempre HTTPS
-RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Compressão
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml
-</IfModule>
+# ── Proteções ──────────────────────────────────────────────
+# 1. Só leitura: o site não recebe envios (bloqueia robôs de comentário/spam por POST).
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|OPTIONS)$
+RewriteRule ^ - [F,L]
 
-# Cache: HTML sempre revalidado; arquivos estáticos por 30 dias
+# 2. Endereços de WordPress e PHP que robôs procuram: respondem "não existe mais" (410).
+RewriteRule (^|/)(wp-admin|wp-includes|wp-content|wp-json)(/|$) - [G,L,NC]
+RewriteRule (^|/)(wp-login|wp-comments-post|wp-cron|wp-config|xmlrpc|wp-trackback|wp-signup|install|setup-config)\.php$ - [G,L,NC]
+RewriteRule \.(php[0-9]?|phtml|asp|aspx|jsp|cgi|pl)$ - [G,L,NC]
+RewriteCond %{QUERY_STRING} (^|&)(author|p|page_id|s|replytocom)= [NC]
+RewriteRule ^$ - [G,L]
+
+# 3. Arquivos ocultos e de bastidor nunca são entregues (exceto /.well-known/).
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule \.(bak|old|orig|sql|sqlite|db|log|ini|env|conf|cfg|sh|ps1|cmd|bat|zip|tar|gz|7z|rar|md|map|lock)$ - [F,L,NC]
+RewriteRule \.before- - [F,L,NC]
+
+# 4. Bloqueia tentativas comuns de injeção na URL.
+RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} (\.\./|%2e%2e%2f) [NC,OR]
+RewriteCond %{QUERY_STRING} (union.*select|concat\(|base64_|/etc/passwd) [NC]
+RewriteRule ^ - [F,L]
+
 <IfModule mod_headers.c>
+  # Cabeçalhos de segurança
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+
+  # Cache: HTML sempre revalidado; arquivos estáticos por 30 dias
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <FilesMatch "\.(js|css|webp|png|jpg|svg|woff2?)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+  <FilesMatch "\.vcf$">
+    Header set Content-Disposition "attachment; filename=\"GX Smart.vcf\""
+  </FilesMatch>
 </IfModule>
+
+AddType text/vcard .vcf
+
+# Compressão
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml
+</IfModule>
+

@@ -2,6 +2,14 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 18/12/2026 — Segurança do site
+
+- O servidor só aceita abrir páginas; envios de dados (spam de robôs) são recusados.
+- Endereços do WordPress antigo (login, comentários, xmlrpc, wp-admin) e arquivos PHP respondem "não existe mais".
+- Arquivos ocultos, backups e configurações nunca são entregues; filtro contra tentativas de injeção no link.
+- Cabeçalhos de segurança: HTTPS obrigatório, Content-Security-Policy, proteção contra o site ser embutido em outros, entre outros.
+- Novo `/.well-known/security.txt` com o contato sac@gxsmart.com.br.
+
 ## 18/12/2026 — Menu do celular redesenhado
 
 - Menu aberto com links maiores, divisórias e setinha roxa; a página atual aparece em lilás.

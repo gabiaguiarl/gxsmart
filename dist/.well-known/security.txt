@@ -1,0 +1,5 @@
+Contact: mailto:sac@gxsmart.com.br
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://novo.gxsmart.com.br/.well-known/security.txt
+Policy: https://novo.gxsmart.com.br/politica-de-privacidade/

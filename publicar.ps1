@@ -1,21 +1,23 @@
 ﻿<#
-  GX Smart - publica o site (dist/) em https://novo.gxsmart.com.br pela API oficial da Hostinger
+  GX Smart - publica o site (dist/) em https://gxsmart.com.br pela API oficial da Hostinger
   (mesmo metodo do projeto MDG: token da API, sem FTP, IP ou pasta).
     1. monta o pacote a partir de dist/ (sem backups, referencias e capturas antigas);
     2. gera o .zip;
-    3. envia e publica com scripts/hostinger-publicar.mjs (substitui o conteudo atual do subdominio).
+    3. envia e publica com scripts/hostinger-publicar.mjs (substitui o conteudo atual do site).
 
   Uso:  dois cliques em publicar.cmd          publica (pede confirmacao)
         publicar.cmd -SemEnviar               so gera o pacote/zip
+        publicar.cmd -Dominio novo.gxsmart.com.br   publica no subdominio de teste
   Token: configurar-token.cmd (uma vez). Fica em .env.hostinger-api, fora do Git e do zip.
 #>
-param([switch]$SemEnviar)
+param([switch]$SemEnviar, [string]$Dominio = 'gxsmart.com.br')
 $ErrorActionPreference = 'Stop'
 
 $root    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dist    = Join-Path $root 'dist'
 $stage   = Join-Path $env:TEMP 'gxsmart-publicar'
-$domain  = 'novo.gxsmart.com.br'
+$domain  = $Dominio
+$env:HOSTINGER_DOMAIN = $domain
 $token   = Join-Path $root '.env.hostinger-api'
 $mdgTok  = Join-Path $env:USERPROFILE 'Desktop\site-mdg\.env.hostinger-api'
 
@@ -70,7 +72,7 @@ if ($LASTEXITCODE -ne 0) { Falha 'O token nao acessa o site. Veja a mensagem aci
 
 # ---------------------------------------------------------------- 4. Confirmacao e publicacao
 Write-Host ''
-$ok = Read-Host "Publicar em https://$domain? Isso substitui o conteudo atual do subdominio. [S/N]"
+$ok = Read-Host "Publicar em https://$domain? Isso substitui o conteudo atual do site. [S/N]"
 if ($ok -notmatch '^[sS]') { Write-Host 'Cancelado. Nada foi publicado.'; exit 0 }
 & node.exe $deploy $zip
 if ($LASTEXITCODE -ne 0) { Falha 'A publicacao falhou. O site continua como estava.' }

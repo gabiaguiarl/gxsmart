@@ -124,7 +124,7 @@ const vcf = [
   'BEGIN:VCARD', 'VERSION:3.0', 'N:;GX Smart;;;', 'FN:GX Smart', 'ORG:GX Smart',
   `TEL;TYPE=CELL,VOICE:+55 11 97708-5852`, `EMAIL;TYPE=WORK:${GX.email}`,
   `ADR;TYPE=WORK:;;${GX.rua};${GX.cidade};${GX.uf};${GX.cep};Brasil`,
-  'URL:https://novo.gxsmart.com.br/', `URL:https://www.instagram.com/${GX.insta}/`,
+  'URL:https://gxsmart.com.br/', `URL:https://www.instagram.com/${GX.insta}/`,
   'END:VCARD', '',
 ].join('\r\n');
 

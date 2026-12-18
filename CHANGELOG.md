@@ -2,6 +2,14 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 18/12/2026 — Site novo no domínio principal gxsmart.com.br
+
+- O site novo passa a ser publicado em https://gxsmart.com.br, no lugar do WordPress antigo (backup guardado).
+- `publicar.cmd` publica no domínio principal por padrão; `-Dominio novo.gxsmart.com.br` publica no subdomínio de teste.
+- Endereços antigos redirecionam: /quemsomos/ e /by-gabriela-aguiar/ → /sobre/; /politica-e-privacidade/ → /politica-de-privacidade/.
+- www.gxsmart.com.br leva para gxsmart.com.br; feeds, categorias, tags, autores e sitemaps do WordPress respondem "não existe mais".
+- Cartão de contato (vCard) e security.txt com o endereço gxsmart.com.br.
+
 ## 18/12/2026 — Segurança do site
 
 - O servidor só aceita abrir páginas; envios de dados (spam de robôs) são recusados.

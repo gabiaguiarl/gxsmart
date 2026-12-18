@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const API = process.env.HOSTINGER_API_BASE || "https://developers.hostinger.com";
-const DOMAIN = process.env.HOSTINGER_DOMAIN || "novo.gxsmart.com.br";
+const DOMAIN = process.env.HOSTINGER_DOMAIN || "gxsmart.com.br";
 const CHUNK = 10 * 1024 * 1024;
 
 const c = { red: (s) => `\x1b[31m${s}\x1b[0m`, green: (s) => `\x1b[32m${s}\x1b[0m`, cyan: (s) => `\x1b[36m${s}\x1b[0m`, dim: (s) => `\x1b[2m${s}\x1b[0m` };

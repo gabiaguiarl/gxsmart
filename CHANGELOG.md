@@ -2,6 +2,18 @@
 
 Histórico das fases de refinamento publicadas no GitHub. O histórico anterior (12 a 15/11/2026) está em [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
+## 18/12/2026 — WhatsApp flutuante, animações no celular, cookies compacto e menu de barrinhas
+
+- Botão flutuante do WhatsApp no canto inferior direito (computador e celular), em todas as páginas exceto o cartão virtual.
+- Animações no celular:
+  - O 3D do GX no topo e a animação de "Ideias que transformam" agora rodam também no celular.
+  - O cálculo da rolagem é refeito após o carregamento, para a animação acompanhar a rolagem.
+- Aviso de cookies compacto (estilo AdOpt):
+  - Card pequeno com Customizar, Rejeitar e Aceitar.
+  - Depois da escolha, um ícone fixo no canto inferior esquerdo reabre as preferências.
+- Menu do celular com três barrinhas que viram X ao abrir.
+- Testes: 13/13.
+
 ## 16/12/2026 — Trabalhe conosco, aviso de cookies e páginas legais
 
 - Trabalhe conosco:

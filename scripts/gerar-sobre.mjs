@@ -77,6 +77,8 @@ const page = `<!doctype html>
   <script type="module" src="/assets/home/hx.js"></script>
   <link rel="stylesheet" href="/assets/consentimento/consent.css">
   <script src="/assets/consentimento/consent.js" defer></script>
+  <link rel="stylesheet" href="/assets/flutuante/wa-float.css">
+  <script src="/assets/flutuante/wa-float.js" defer></script>
 </head>
 <body class="sv-page sb-page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>

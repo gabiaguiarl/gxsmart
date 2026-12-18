@@ -135,3 +135,14 @@ console.log('Seções aplicadas: soluções, portfólio, diferenciais, metodolog
     console.log('Aviso de cookies ligado na home.');
   }
 }
+
+// Botão flutuante do WhatsApp na home (canto inferior direito), uma vez só.
+{
+  const fIdx = path.join(ROOT, 'dist/index.html');
+  let h = fs.readFileSync(fIdx, 'utf8');
+  if (!h.includes('/assets/flutuante/wa-float.js')) {
+    h = h.replace('</head>', '  <link rel="stylesheet" href="/assets/flutuante/wa-float.css">\n  <script src="/assets/flutuante/wa-float.js" defer></script>\n</head>');
+    fs.writeFileSync(fIdx, h);
+    console.log('Botão flutuante do WhatsApp ligado na home.');
+  }
+}

@@ -1003,3 +1003,21 @@ html body .hx-footer .hx-foot-go a:hover,html body .hx-footer .hx-foot-go a:focu
 html body .hx-footer .hx-foot-legal a{font-size:13px;color:#ffffff99;text-decoration:none;transition:color .25s}
 html body .hx-footer .hx-foot-legal a:hover,html body .hx-footer .hx-foot-legal a:focus-visible{color:#c98ff0}
 @media (max-width:767px){.hx-foot-bottom{flex-wrap:wrap}.hx-foot-legal{order:3;margin:4px 0 0;width:100%}}
+/* Animações também no celular (18/12): 3D do topo centralizado e texto final de "Ideias que transformam" visível */
+@media (max-width:899px){
+  html body .hero .hero-art{left:-12%;right:-12%;top:auto;bottom:2%;height:48svh;min-height:320px}
+  html body .manifesto.has-pin .manifesto-inner{height:100svh}
+  html body .manifesto.has-pin .story-next{display:block;left:16px;right:16px}
+}
+/* Menu mobile: ícone de três barrinhas que vira X ao abrir (18/12) */
+html body .menu-toggle{gap:0;justify-content:center;width:48px;height:48px;min-height:48px;padding:0;border-radius:12px;border:1px solid #ffffff38;background:#ffffff0a;transition:background .25s,border-color .25s}
+html body .menu-toggle:hover,html body .menu-toggle:focus-visible{background:#7809ac40;border-color:#c98ff0}
+.mt-bars{position:relative;display:block;width:22px;height:16px}
+.mt-bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s,top .35s cubic-bezier(.2,.8,.2,1)}
+.mt-bars i:nth-child(1){top:0}
+.mt-bars i:nth-child(2){top:7px;width:70%;left:30%}
+.mt-bars i:nth-child(3){top:14px}
+.menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(1){top:7px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(3){top:7px;transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.mt-bars i{transition:none}}

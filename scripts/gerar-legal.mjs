@@ -136,6 +136,8 @@ const render = (d) => `<!doctype html>
   <link rel="stylesheet" href="/assets/legal/legal.css">
   <link rel="stylesheet" href="/assets/consentimento/consent.css">
   <script src="/assets/consentimento/consent.js" defer></script>
+  <link rel="stylesheet" href="/assets/flutuante/wa-float.css">
+  <script src="/assets/flutuante/wa-float.js" defer></script>
   <script>document.documentElement.classList.add("sv-js");setTimeout(function(){document.documentElement.classList.add("sv-done")},3000)</script>
   <script type="module" src="/assets/servicos/servico.js"></script>
   <script type="module" src="/assets/home/hx.js"></script>
@@ -170,7 +172,7 @@ for (const d of [PRIVACIDADE, TERMOS]) {
   fs.mkdirSync(path.join(DIST, d.slug), { recursive: true });
   fs.writeFileSync(path.join(DIST, d.slug, 'index.html'), render(d));
 }
-for (const [src, dst] of [['src/legal/legal.css', 'assets/legal/legal.css'], ['src/consentimento/consent.css', 'assets/consentimento/consent.css'], ['src/consentimento/consent.js', 'assets/consentimento/consent.js']]) {
+for (const [src, dst] of [['src/legal/legal.css', 'assets/legal/legal.css'], ['src/consentimento/consent.css', 'assets/consentimento/consent.css'], ['src/consentimento/consent.js', 'assets/consentimento/consent.js'], ['src/flutuante/wa-float.css', 'assets/flutuante/wa-float.css'], ['src/flutuante/wa-float.js', 'assets/flutuante/wa-float.js']]) {
   fs.mkdirSync(path.dirname(path.join(DIST, dst)), { recursive: true });
   fs.copyFileSync(path.join(ROOT, src), path.join(DIST, dst));
 }
